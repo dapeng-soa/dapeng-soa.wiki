@@ -1,5 +1,5 @@
 ## 稳定性测试方案
-1. 使用dapeng-soa自带的demo工程(当然也可以通过sbt插件新建一个服务来测试)
+1. 使用dapeng-soa自带的demo工程(当然也可以通过sbt插件新建一个服务来测试), 其中待测试接口参数传入一个1kb的字符串.
 2. 使用标准部署模式(docker)
 3. 修改startup.sh, 打开gc日志以及netty内存泄露检测
 > -Dio.netty.leakDetectionLevel=paranoid -verbose:gc  -XX:+PrintGCTimeStamps -XX:+PrintGCDetails -Xloggc:./gc-test.log
