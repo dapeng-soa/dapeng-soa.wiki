@@ -3,7 +3,7 @@
 2. 使用标准部署模式(docker)
 3. 修改startup.sh, 打开gc日志以及netty内存泄露检测
 > -Dio.netty.leakDetectionLevel=paranoid -verbose:gc  -XX:+PrintGCTimeStamps -XX:+PrintGCDetails -Xloggc:./gc-test.log
-3. 服务启动, 然后通过客户端调用服务接口(持续10小时以上)
+4. 服务启动, 然后通过客户端调用服务接口(持续10小时以上)
 ||java sync|java async|scala sync|scala async|
 |----|----|----|----|----|
 |java sync|GC/MEMLEAK|-|-|-|
