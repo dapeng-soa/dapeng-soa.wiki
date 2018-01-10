@@ -42,5 +42,7 @@ public interface JsonCallback {
 ## 特殊数据类型的处理
 ### Enum
 Json中支持以id或者name, 但最终传输的是id值.
+``` 
 如果是id,那么直接把id写入ByteBuf;
 如果是name,那么转成id再写入ByteBuf.
+```
