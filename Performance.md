@@ -1,3 +1,14 @@
+## 冒烟测试
+对16中组合进行冒烟测试. 结果看2个指标, GC有没有问题, 内存有没有发生泄漏
+第一行代表服务端实现, 第一列代表客户端实现
+
+-|java sync|java async|scala sync|scala async|
+----|----|----|----|----|
+java sync|-|-|Y/Y|-|
+java async|-|-|Y/Y|-|
+scala sync|-|-|-|-|
+scala async|-|-|-|-|
+
 ## 稳定性测试方案
 1. 使用dapeng-soa自带的demo工程(当然也可以通过sbt插件新建一个服务来测试), 其中待测试接口参数传入一个1kb的字符串.
 2. 使用标准部署模式(docker)
