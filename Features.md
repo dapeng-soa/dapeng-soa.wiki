@@ -3,7 +3,7 @@
 Feature|Description|Status|
 ---|---|---|
 Java client support|sync/async|`DONE`|
-Scala client support|sync/async|`DONE'|
+Scala client support|sync/async|`DONE`|
 Http rest support|-|`DONE`|
 Service sync/async implements support|java/scala|`DONE`|
 MetaData|-|`DONE`|
