@@ -6,7 +6,7 @@
 - [ ] 服务分类别查询
 
 ## Design
-### 第一阶段 全服务文档查询以及在线测试
+### 第一阶段 Http网关,全服务文档查询以及在线测试
 #### 1. http rest接口
 > url: http://ip:port/api/${service}/${version}/${method}[?soaHeaders]
 payload:
