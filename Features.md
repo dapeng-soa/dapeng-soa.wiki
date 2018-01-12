@@ -13,3 +13,4 @@ MetaData|-|`DONE`|
 [ServiceMesh](https://github.com/dapeng-soa/dapeng-soa/wiki/Service-Mesh)|-|`PLANING`|
 Message Queue|-|-|
 Scheduler Service support|-|`DONE`|
+Graceful Shutdown|-|`PLANING`|
