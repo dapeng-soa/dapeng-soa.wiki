@@ -11,3 +11,5 @@ MetaData|-|`DONE`|
 [Hign Performance Json Encoder/Decoder](https://github.com/dapeng-soa/dapeng-soa/wiki/dapeng-json-design)|-|`DONE`|
 [Config Server](https://github.com/dapeng-soa/dapeng-soa/wiki/Config-Server)|-|`DESIGNING`|
 [ServiceMesh](https://github.com/dapeng-soa/dapeng-soa/wiki/Service-Mesh)|-|`PLANING`|
+Message Queue|-|-|
+Scheduler Service support|-|`DONE`|
