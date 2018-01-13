@@ -9,7 +9,7 @@
 -|java sync|java async|scala sync|scala async|
 ----|----|----|----|----|
 java sync|Y/Y/34876/0|Y/Y/35674/0|Y/Y/52185/0|-|
-java async|Y/Y/18009/0|Y/Y/20630/0|Y/Y/19258/0|-|
+java async|Y/Y/18009/0|Y/Y/20630/0|Y/Y/19258/27495|-|
 scala sync|Y/Y/33463/0|Y/Y/33383/0|Y/Y/56963/0|-|
 scala async|Y/Y/23938/0|Y/Y/24024/0|Y/Y/19769/38758|-|
 
