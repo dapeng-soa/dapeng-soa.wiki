@@ -1,6 +1,10 @@
-## 1. docker启动脚本的改造
+## 1. 如何触发服务容器关闭
+### 1.1 docker启动脚本的改造
 docker的所有停止容器进程的方式, 都需要跟容器内第一个进程相关. 需要改造一下, 让dapeng容器成为第一个进程.
-[参考](https://www.ctl.io/developers/blog/post/gracefully-stopping-docker-containers)
+[docker优雅停机](https://www.ctl.io/developers/blog/post/gracefully-stopping-docker-containers)
+
+### 1.2 通过配置中心远程触发
+dapeng提供一个watcher, 监控配置中心上停机名单信息变化. 当自己出现在名单列表上时, 触发dapeng优雅退出.
 
 ## 2. dapeng本身的优雅关闭方案
 例如, 需要设置状态, 不再接收新请求, 任务队列中的任务需要处理完等
