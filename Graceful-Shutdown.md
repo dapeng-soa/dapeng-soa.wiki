@@ -1,6 +1,7 @@
 ## 1. 如何触发服务容器关闭
 ### 1.1 docker启动脚本的改造
 docker的所有停止容器进程的方式, 都需要跟容器内第一个进程相关. 需要改造一下, 让dapeng容器成为第一个进程.
+当前第一个进程是shell，可以在shell中捕获信号，再向 java 发送信号。[推荐这个修改脚本的方案]
 [docker优雅停机](https://www.ctl.io/developers/blog/post/gracefully-stopping-docker-containers)
 
 ### 1.2 通过配置中心远程触发
