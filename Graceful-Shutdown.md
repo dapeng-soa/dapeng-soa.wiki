@@ -8,3 +8,4 @@ dapeng提供一个watcher, 监控配置中心上停机名单信息变化. 当自
 
 ## 2. dapeng本身的优雅关闭方案
 例如, 需要设置状态, 不再接收新请求, 任务队列中的任务需要处理完等
+[Spring application context shut down gracefully](https://docs.spring.io/spring/docs/3.0.x/spring-framework-reference/html/beans.html#beans-factory-shutdown)
