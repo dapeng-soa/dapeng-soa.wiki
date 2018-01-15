@@ -33,6 +33,7 @@ dapeng提供一个watcher, 监控配置中心上停机名单信息变化. 当自
 ```java
 Runtime.getRuntime().addShutdownHook( new Thread( ()->{
             getPlugins().forEach(Plugin::stop);
+            Thread.sleep(10*1000);//预留10秒
             shutdownSignal.countDown();
         } ) );
 ```
