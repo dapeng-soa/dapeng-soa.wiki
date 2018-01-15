@@ -41,14 +41,14 @@ Runtime.getRuntime().addShutdownHook( new Thread( ()->{
 [Spring application context shut down gracefully](https://docs.spring.io/spring/docs/3.0.x/spring-framework-reference/html/beans.html#beans-factory-shutdown)
 ```java
  Class<?> appClass = appClassLoader.loadClass("org.springframework.context.support.ClassPathXmlApplicationContext");
-                Class<?>[] parameterTypes = new Class[]{String[].class};
-                Constructor<?> constructor = appClass.getConstructor(parameterTypes);
+Class<?>[] parameterTypes = new Class[]{String[].class};
+Constructor<?> constructor = appClass.getConstructor(parameterTypes);
 
-                Thread.currentThread().setContextClassLoader(appClassLoader);
-                Object context = getSpringContext(configPath, appClassLoader,constructor);
+Thread.currentThread().setContextClassLoader(appClassLoader);
+Object context = getSpringContext(configPath, appClassLoader,constructor);
 
-                //register shutdownHook to graceful shutdown
-                ((ClassPathXmlApplicationContext)context).registerShutdownHook();
+//register shutdownHook to graceful shutdown
+((ClassPathXmlApplicationContext)context).registerShutdownHook();
 ```
 
 #### 2.1.3. 定时器TaskScheduledPlugin
