@@ -14,4 +14,4 @@ MetaData|-|`DONE`|
 [ServiceMesh](https://github.com/dapeng-soa/dapeng-soa/wiki/Service-Mesh)|-|`PLANING`|
 Message Queue|-|-|
 Scheduler Service support|-|`DONE`|
-[Deploy on Demand](https://github.com/dapeng-soa/dapeng-soa/wiki/Deploy-on-Demand)|-||
+[Deploy on Demand](https://github.com/dapeng-soa/dapeng-soa/wiki/Deploy-on-Demand)|-|`PLANING`|
