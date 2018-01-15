@@ -20,6 +20,88 @@ wait $java_pid
 ### 1.2 通过配置中心远程触发
 dapeng提供一个watcher, 监控配置中心上停机名单信息变化. 当自己出现在名单列表上时, 触发dapeng优雅退出.
 
-## 2. dapeng本身的优雅关闭方案
-例如, 需要设置状态, 不再接收新请求, 任务队列中的任务需要处理完等
+
+[TOC]
+### 1. dapeng本身的优雅关闭方案
+基本思路:
+    1. 主程序注册ShutdownHook线程
+    2. 在shutdownHook 线程中调用各个插件的 stop方法 (graceful stop method)
+
+### 2. 各个Plugin的stop方法
+#### 1. DapengContainer
+```java
+Runtime.getRuntime().addShutdownHook( new Thread( ()->{
+            getPlugins().forEach(Plugin::stop);
+            shutdownSignal.countDown();
+        } ) );
+```
+
+#### 2. SpringAppLoader.start()启动时每个Spring实例注册自己的ShutdownHook, 
 [Spring application context shut down gracefully](https://docs.spring.io/spring/docs/3.0.x/spring-framework-reference/html/beans.html#beans-factory-shutdown)
+```java
+ Class<?> appClass = appClassLoader.loadClass("org.springframework.context.support.ClassPathXmlApplicationContext");
+                Class<?>[] parameterTypes = new Class[]{String[].class};
+                Constructor<?> constructor = appClass.getConstructor(parameterTypes);
+
+                Thread.currentThread().setContextClassLoader(appClassLoader);
+                Object context = getSpringContext(configPath, appClassLoader,constructor);
+
+                //register shutdownHook to graceful shutdown
+                ((ClassPathXmlApplicationContext)context).registerShutdownHook();
+```
+
+#### 3. 定时器TaskScheduledPlugin
+```java
+@Override
+    public void stop() {
+        try {
+            if (scheduler.isInStandbyMode() || !scheduler.isStarted()) {
+                LOGGER.info(" start to shutdown scheduler: " + scheduler.getSchedulerName());
+                scheduler.shutdown();
+            }
+        } catch (SchedulerException e) {
+            LOGGER.error(" Failed to shutdown scheduler: " + e.getMessage());
+        }
+    }
+```
+
+#### 4. ZookeeperPlugin
+先卸载注册的服务，再关闭
+```java
+@Override
+    public void stop() {
+        container.getApplications().forEach(app -> {
+            List<ServiceInfo> serviceInfos = app.getServiceInfos();
+            serviceInfos.forEach(s -> unRegisterService(s.serviceName,s.version));
+        });
+        registryAgent.stop();
+    }
+```
+
+#### 5. Netty
+```java
+ @Override
+    public void stop() {
+        workerGroup.shutdownGracefully();
+        bossGroup.shutdownGracefully();
+    }
+```
+#### 6. TransactionPlugin（实现同spring）
+```java
+context = new ClassPathXmlApplicationContext(xmlPaths.toArray(new String[0]));
+
+context.registerShutdownHook();
+```
+#### 7. ApiDocPlugin(测试站点)
+```java
+@Override
+    public void stop() {
+        try {
+            server.stop();
+        } catch (Exception e) {
+            LOGGER.error(" Failed to stop api doc server:  " + e.getMessage());
+        }
+
+    }
+```
+
