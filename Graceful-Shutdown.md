@@ -22,13 +22,14 @@ dapeng提供一个watcher, 监控配置中心上停机名单信息变化. 当自
 
 
 [TOC]
-### 1. dapeng本身的优雅关闭方案
+
+## 2. dapeng本身的优雅关闭方案
 基本思路:
     1. 主程序注册ShutdownHook线程
     2. 在shutdownHook 线程中调用各个插件的 stop方法 (graceful stop method)
 
-### 2. 各个Plugin的stop方法
-#### 1. DapengContainer
+### 2.1. 各个Plugin的stop方法
+#### 2.1.1. DapengContainer
 ```java
 Runtime.getRuntime().addShutdownHook( new Thread( ()->{
             getPlugins().forEach(Plugin::stop);
@@ -36,7 +37,7 @@ Runtime.getRuntime().addShutdownHook( new Thread( ()->{
         } ) );
 ```
 
-#### 2. SpringAppLoader.start()启动时每个Spring实例注册自己的ShutdownHook, 
+#### 2.1.2. SpringAppLoader.start()启动时每个Spring实例注册自己的ShutdownHook, 
 [Spring application context shut down gracefully](https://docs.spring.io/spring/docs/3.0.x/spring-framework-reference/html/beans.html#beans-factory-shutdown)
 ```java
  Class<?> appClass = appClassLoader.loadClass("org.springframework.context.support.ClassPathXmlApplicationContext");
@@ -50,7 +51,7 @@ Runtime.getRuntime().addShutdownHook( new Thread( ()->{
                 ((ClassPathXmlApplicationContext)context).registerShutdownHook();
 ```
 
-#### 3. 定时器TaskScheduledPlugin
+#### 2.1.3. 定时器TaskScheduledPlugin
 ```java
 @Override
     public void stop() {
@@ -65,7 +66,7 @@ Runtime.getRuntime().addShutdownHook( new Thread( ()->{
     }
 ```
 
-#### 4. ZookeeperPlugin
+#### 2.1.4. ZookeeperPlugin
 先卸载注册的服务，再关闭
 ```java
 @Override
@@ -78,7 +79,7 @@ Runtime.getRuntime().addShutdownHook( new Thread( ()->{
     }
 ```
 
-#### 5. Netty
+#### 2.1.5. Netty
 ```java
  @Override
     public void stop() {
@@ -86,13 +87,13 @@ Runtime.getRuntime().addShutdownHook( new Thread( ()->{
         bossGroup.shutdownGracefully();
     }
 ```
-#### 6. TransactionPlugin（实现同spring）
+#### 2.1.6. TransactionPlugin（实现同spring）
 ```java
 context = new ClassPathXmlApplicationContext(xmlPaths.toArray(new String[0]));
 
 context.registerShutdownHook();
 ```
-#### 7. ApiDocPlugin(测试站点)
+#### 2.1.7. ApiDocPlugin(测试站点)
 ```java
 @Override
     public void stop() {
