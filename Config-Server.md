@@ -7,5 +7,7 @@ Features
   3、都拿不到才拿默认值
 - [ ] [服务端超时配置](#)
  
-  1、同步：RESP result = (RESP) syncFunction.apply(iface, args); 计算执行前后时间差，与timeout比较
-  2、异步：与同步一样，使用队列和定时器
+  1、同步：收到请求的时候打一个时间戳，处理请求的时候判断是否已超时，超时就不要处理了。
+  RESP result = (RESP) syncFunction.apply(iface, args); 
+  2、异步：与客户端一样，使用队列和定时器
+  3、获取超时时间的方式和客户端一致
