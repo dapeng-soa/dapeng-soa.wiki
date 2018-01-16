@@ -33,7 +33,7 @@ dapeng提供一个watcher, 监控配置中心上停机名单信息变化. 当自
 ```java
 Runtime.getRuntime().addShutdownHook( new Thread( ()->{
             getPlugins().forEach(Plugin::stop);
-            Thread.sleep(10*1000);//预留10秒
+            Thread.sleep(30*1000);//预留30秒
             shutdownSignal.countDown();
         } ) );
 ```
@@ -41,7 +41,8 @@ Runtime.getRuntime().addShutdownHook( new Thread( ()->{
 #### 2.1.2. SpringAppLoader.start()启动时每个Spring实例注册自己的ShutdownHook, 
 [Spring application context shut down gracefully](https://docs.spring.io/spring/docs/3.0.x/spring-framework-reference/html/beans.html#beans-factory-shutdown)
 ```java
- springCtxs.forEach(context -> {
+ public void stop() {
+        springCtxs.forEach(context -> {
             try {
                 LOGGER.info(" start to close SpringApplication.....");
                 Method method = context.getClass().getMethod("close");
@@ -54,6 +55,7 @@ Runtime.getRuntime().addShutdownHook( new Thread( ()->{
                 LOGGER.info(e.getMessage());
             }
         });
+    }
 ```
 
 #### 2.1.3. 定时器TaskScheduledPlugin
