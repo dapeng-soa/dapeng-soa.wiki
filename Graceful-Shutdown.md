@@ -41,15 +41,19 @@ Runtime.getRuntime().addShutdownHook( new Thread( ()->{
 #### 2.1.2. SpringAppLoader.start()启动时每个Spring实例注册自己的ShutdownHook, 
 [Spring application context shut down gracefully](https://docs.spring.io/spring/docs/3.0.x/spring-framework-reference/html/beans.html#beans-factory-shutdown)
 ```java
- Class<?> appClass = appClassLoader.loadClass("org.springframework.context.support.ClassPathXmlApplicationContext");
-Class<?>[] parameterTypes = new Class[]{String[].class};
-Constructor<?> constructor = appClass.getConstructor(parameterTypes);
-
-Thread.currentThread().setContextClassLoader(appClassLoader);
-Object context = getSpringContext(configPath, appClassLoader,constructor);
-
-//register shutdownHook to graceful shutdown
-((ClassPathXmlApplicationContext)context).registerShutdownHook();
+ springCtxs.forEach(context -> {
+            try {
+                LOGGER.info(" start to close SpringApplication.....");
+                Method method = context.getClass().getMethod("close");
+                method.invoke(context);
+            } catch (NoSuchMethodException e) {
+                LOGGER.info(" failed to get context close method.....");
+            } catch (IllegalAccessException e) {
+                LOGGER.info(e.getMessage());
+            } catch (InvocationTargetException e) {
+                LOGGER.info(e.getMessage());
+            }
+        });
 ```
 
 #### 2.1.3. 定时器TaskScheduledPlugin
@@ -90,9 +94,11 @@ Object context = getSpringContext(configPath, appClassLoader,constructor);
 ```
 #### 2.1.6. TransactionPlugin（实现同spring）
 ```java
-context = new ClassPathXmlApplicationContext(xmlPaths.toArray(new String[0]));
-
-context.registerShutdownHook();
+public void stop() {
+    if (context != null) {
+         context.close();
+    }
+}
 ```
 #### 2.1.7. ApiDocPlugin(测试站点)
 ```java
