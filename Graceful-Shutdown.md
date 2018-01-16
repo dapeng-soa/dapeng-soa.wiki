@@ -38,7 +38,7 @@ Runtime.getRuntime().addShutdownHook( new Thread( ()->{
         } ) );
 ```
 
-#### 2.1.2. SpringAppLoader.start()启动时每个Spring实例注册自己的ShutdownHook, 
+#### 2.1.2. SpringAppLoader (SpringContext.close() 已经实现了优雅退出，直接调用即可), 
 [Spring application context shut down gracefully](https://docs.spring.io/spring/docs/3.0.x/spring-framework-reference/html/beans.html#beans-factory-shutdown)
 ```java
  public void stop() {
