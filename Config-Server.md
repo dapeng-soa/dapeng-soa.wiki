@@ -4,7 +4,7 @@ Features
 
   1、超时时间从环境变量拿
 
-  2、没有的话从zookeeper配置获取
+  2、没有的话从zookeeper配置获取（路径：/soa/config/service/serviceKey,data:clientTimeout=10000;serverTimeout=10000; ）
 
   3、都拿不到才拿默认值
 - [ ] [服务端超时配置](#)
