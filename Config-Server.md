@@ -19,7 +19,7 @@ Features
 ```
 访问控制: 黑白名单
 服务降级/熔断
-流量控制: 异步客户端强制休眠, 服务端多维度RateLimit
+流量控制: 异步客户端强制休眠, 服务端多维度RateLimit([redis](https://redis.io/commands/INCR#pattern-rate-limiter)),[Guava Rate Limit](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/util/concurrent/RateLimiter.html)
 服务调用跟踪/服务染色
 部署管理:
 ```
