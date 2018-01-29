@@ -6,13 +6,13 @@
 第一行代表服务端实现, 第一列代表客户端实现
 
 ```
-### 服务正常返回
 -|java sync|java async|scala sync|scala async|
 ----|----|----|----|----|
 java sync|Y/Y/100%|Y/Y/100%|Y/Y/100%|Y/Y/100%|
 java async|Y/Y/100%|Y/Y/100%|Y/Y/100%|Y/Y/100%|
 scala sync|Y/Y/100%|Y/Y/100%|Y/Y/100%|Y/Y/100%|
 scala async|Y/Y/100%|Y/Y/100%|Y/Y/100%|Y/Y/100%|
+>以上测试是在服务端正常返回响应的情况下, 且业务处理时间模拟为2毫秒.
 
 ## 异常路径测试
 要求走完[异常路径列表](https://github.com/dapeng-soa/dapeng-soa/wiki/ExceptionPaths)
