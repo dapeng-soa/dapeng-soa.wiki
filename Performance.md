@@ -14,6 +14,9 @@ java async|Y/Y/100%|Y/Y/100%|Y/Y/100%|Y/Y/100%|
 scala sync|Y/Y/100%|Y/Y/100%|Y/Y/100%|Y/Y/100%|
 scala async|Y/Y/100%|Y/Y/100%|Y/Y/100%|Y/Y/100%|
 
+## 异常路径测试
+要求走完[异常路径列表](https://github.com/dapeng-soa/dapeng-soa/wiki/ExceptionPaths)
+
 ## 稳定性测试方案
 1. 使用dapeng-soa自带的demo工程(当然也可以通过sbt插件新建一个服务来测试), 其中待测试接口参数传入一个1kb的字符串.
 2. 使用标准部署模式(docker)
