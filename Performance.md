@@ -18,9 +18,9 @@ scala async|Y/Y/100%|Y/Y/100%|Y/Y/100%|Y/Y/100%|
 要求走完[异常路径列表](https://github.com/dapeng-soa/dapeng-soa/wiki/ExceptionPaths)
 
 ## 稳定性测试方案
-1. 使用dapeng-soa自带的demo工程(当然也可以通过sbt插件新建一个服务来测试), 其中待测试接口参数传入一个1kb的字符串.
+1. 使用[hello-demo](https://github.com/dapeng-soa/hello-demo)作为服务端(已实现4种服务,java同步/异步,scala同步/异步), [client-demo](https://github.com/dapeng-soa/client-demo)作为客户端, 其中待测试接口参数传入一个1kb的字符串.
 2. 使用标准部署模式(docker)
-3. 修改startup.sh, 打开gc日志以及netty内存泄露检测
+3. 打开gc日志以及netty内存泄露检测
 > -Dio.netty.leakDetectionLevel=paranoid -verbose:gc  -XX:+PrintGCTimeStamps -XX:+PrintGCDetails -Xloggc:./gc-test.log
 4. 服务启动, 然后通过客户端调用服务接口(持续10小时以上), 发送速率为每秒10条,
 
