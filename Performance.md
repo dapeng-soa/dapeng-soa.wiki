@@ -14,32 +14,14 @@ java async|Y/Y/100%|Y/Y/100%|Y/Y/100%|Y/Y/100%|
 scala sync|Y/Y/100%|Y/Y/100%|Y/Y/100%|Y/Y/100%|
 scala async|Y/Y/100%|Y/Y/100%|Y/Y/100%|Y/Y/100%|
 
-冒烟测试的结果显示, 框架的性能还是可以的.
-在全异步条件下(客户端异步以及服务端异步),服务端每个请求模拟处理时间为2毫秒,20个业务线程的情况下, 单机能达到10000QPS, 达到设计目标, 且还有较大优化空间.
-
-### 一定数量服务超时返回
--|java sync|java async|scala sync|scala async|
-----|----|----|----|----|
-java sync||||-|
-java async||||-|
-scala sync||||-|
-scala async||||-|
-
-### 一定数量服务异常返回
--|java sync|java async|scala sync|scala async|
-----|----|----|----|----|
-java sync||||-|
-java async||||-|
-scala sync||||-|
-scala async||||-|
-
 ## 稳定性测试方案
 1. 使用dapeng-soa自带的demo工程(当然也可以通过sbt插件新建一个服务来测试), 其中待测试接口参数传入一个1kb的字符串.
 2. 使用标准部署模式(docker)
 3. 修改startup.sh, 打开gc日志以及netty内存泄露检测
 > -Dio.netty.leakDetectionLevel=paranoid -verbose:gc  -XX:+PrintGCTimeStamps -XX:+PrintGCDetails -Xloggc:./gc-test.log
-4. 服务启动, 然后通过客户端调用服务接口(持续10小时以上)
+4. 服务启动, 然后通过客户端调用服务接口(持续10小时以上), 发送速率为每秒10条,
 
+### 服务端正常返回
 -|java sync|java async|scala sync|scala async|
 ----|----|----|----|----|
 java sync|GC/MEMLEAK|-|-|-|
@@ -47,7 +29,26 @@ java async|-|-|-|-|
 scala sync|-|-|-|-|
 scala async|-|-|-|-|
 
+### 一定数量服务超时返回
+-|java sync|java async|scala sync|scala async|
+----|----|----|----|----|
+java sync|||||
+java async|||||
+scala sync|||||
+scala async|||||
+
+### 一定数量服务异常返回
+-|java sync|java async|scala sync|scala async|
+----|----|----|----|----|
+java sync|||||
+java async|||||
+scala sync|||||
+scala async|||||
+
 ## 客户端模式性能测试
-TBD
+初步测试表明, 框架的处理能力还是可以的.
+在全异步条件下(客户端异步以及服务端异步),服务端每个请求模拟处理时间为2毫秒,20个业务线程的情况下, 单机能达到10000QPS, 且成功率达到100%, 达到设计目标, 且还有较大优化空间.
+
 ## Rest模式(Json)性能测试
+同步/异步混合测试, 各占比50%.
 TBD
