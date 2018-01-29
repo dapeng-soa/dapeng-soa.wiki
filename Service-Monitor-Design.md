@@ -1,17 +1,167 @@
 ## 服务监控设计
 ### 设计思路
-- [ ] spi加载 Monitor filter实现 
-- [ ] 于主线程加载 filter 收集监控数据
-- [ ] 异步线程上报数据，
+- [ ] spi加载 Monitor filter
+- [ ] 主线程加载 filter 收集服务每次调用数据
+- [ ] 异步线程上报数据(另起线程)
 - [ ] 分钟对齐上报数据(分钟内收集,下个0秒上报)
-- [ ] influxdb存储每个时间戳对应的点位数据
+- [ ] 上报influxdb数据库
 ### 需要统计的数据
 - QPS
-- Service Call
-- Server端所有接口耗时统计
-- service接口调用次数统计
+- service接口调用次数统计，耗时统计
 - 请求包/响应包大小统计
 ### 数据结构
 ```
-// designing
+/**
+* QPS Stat
+**/
+struct QPSStat {
+
+    /**
+    * 时间间隔:单位秒
+    **/
+    1:i32 period,
+
+    /**
+    * 统计分析时间(时间戳)
+    **/
+    2:i64 analysisTime,
+
+    /**
+    * 服务器IP
+    **/
+    3:string serverIP,
+
+    /**
+    * 服务器端口
+    **/
+    4:i32 serverPort,
+
+    /**
+    * 调用次数
+    **/
+    5:i32 callCount,
+
+    /**
+    * 服务名称
+    **/
+    6:string serviceName,
+
+    /**
+    * 方法名称
+    **/
+    7:string methodName,
+
+    /**
+    * 版本号
+    **/
+    8:string versionName
+
+}
+
+/**
+* 服务处理数据
+**/
+struct PlatformProcessData {
+
+    /**
+    * 时间间隔:单位秒
+    **/
+    1:i32 period,
+
+    /**
+    * 统计分析时间(时间戳)
+    **/
+    2:i64 analysisTime,
+
+    /**
+    * 服务名称
+    **/
+    3:string serviceName,
+
+    /**
+    * 方法名称
+    **/
+    4:string methodName,
+
+    /**
+    * 版本号
+    **/
+    5:string versionName,
+
+    /**
+    * 服务器IP
+    **/
+    6:string serverIP,
+
+    /**
+    * 服务器端口
+    **/
+    7:i32 serverPort,
+
+    /**
+    * 平台最小耗时(单位:毫秒)
+    **/
+    8:i64 pMinTime,
+
+    /**
+    * 平台最大耗时(单位:毫秒)
+    **/
+    9:i64 pMaxTime,
+
+    /**
+    * 平台平均耗时(单位:毫秒)
+    **/
+    10:i64 pAverageTime,
+
+    /**
+    * 平台总耗时(单位:毫秒)
+    **/
+    11:i64 pTotalTime,
+
+    /**
+    * 接口服务最小耗时(单位:毫秒)
+    **/
+    12:i64 iMinTime,
+
+    /**
+    * 接口服务最大耗时(单位:毫秒)
+    **/
+    13:i64 iMaxTime,
+
+    /**
+    * 接口服务平均耗时(单位:毫秒)
+    **/
+    14:i64 iAverageTime,
+
+    /**
+    * 接口服务总耗时(单位:毫秒)
+    **/
+    15:i64 iTotalTime,
+
+    /**
+    * 总调用次数
+    **/
+    16:i32 totalCalls,
+
+    /**
+    * 成功调用次数
+    **/
+    17:i32 succeedCalls,
+
+    /**
+    * 失败调用次数
+    **/
+    18:i32 failCalls,
+
+    /**
+    * 请求的流量(单位:字节)
+    **/
+    19:i32 requestFlow,
+
+    /**
+    * 响应的流量(单位:字节)
+    **/
+    20:i32 responseFlow
+
+}
 ```
