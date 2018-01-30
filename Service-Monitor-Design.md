@@ -1,8 +1,8 @@
 ## 服务监控设计
 ### 设计思路
-- [ ] 使用可控制filter列表的配置参数`soa.filter.exclude `（不配置或为空则加载全部,可选的filter需要事先约定）
-- [ ] 可获取zookeeper上的节点参数
-- [ ] ServiceLoader 加载 Monitor-filter
+- [ ] 使用可控制filter列表的配置参数`soa.filter.excludes `
+- [ ] 该参数可通过zk/环境变量的方式提供
+- [ ] 通过ServiceLoader 动态加载 filters
 ```
 public List<Filter> load(){
         ServiceLoader<Filter> filters = ServiceLoader.load(Filter.class, FilterLoader.class.getClassLoader());
@@ -14,20 +14,19 @@ public List<Filter> load(){
 ```
 
 // filter and register
-private static final String FILTER_EXCLUDE = System.getProperty("soa.filter.exclude", "no"); //todo?
 ...
 for(Filter filter : new FilterLoader().load()){
     // todo filter
     registerFilter(filter);
 }
 ```
-- [ ] 主线程加载 filter 收集服务调用数据
-- [ ] 异步线程上报数据(另起线程)
+- [ ] 通过monitor-filter收集服务调用数据
+- [ ] 通过Schedule线程上报数据
 - [ ] 分钟对齐上报数据(分钟内收集,下个0秒上报)
 - [ ] 调用计数接口上报数据
 ### 当前需要统计的数据
 - QPS
-- service接口调用次数统计，耗时统计
+- service接口调用次数统计(包括成功/失败/总)，耗时统计
 - 请求包/响应包大小统计
 ### 过滤规则
 - 元数据获取`filterContext.getAttribute("context");`
