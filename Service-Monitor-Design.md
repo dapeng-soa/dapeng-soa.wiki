@@ -20,16 +20,6 @@ for(Filter filter : new FilterLoader().load()){
     // todo filter
     registerFilter(filter);
 }
-
-
-// get
-public List<Filter> getFilters() {
-       return ImmutableList.copyOf(this.filters);
-}
-```
-- [ ] 载入到SharedChain
-```
-new SharedChain(headFilter, container.getFilters(), dispatchFilter, 0)
 ```
 - [ ] 主线程加载 filter 收集服务调用数据
 - [ ] 异步线程上报数据(另起线程)
@@ -40,160 +30,159 @@ new SharedChain(headFilter, container.getFilters(), dispatchFilter, 0)
 - service接口调用次数统计，耗时统计
 - 请求包/响应包大小统计
 ### 过滤规则
-
+- 元数据获取`filterContext.getAttribute("context");`
+- 每个请求进入进行过滤，在指定时间内统计服务的每个方法调用次数信息，并缓存到本地变量。
+- 在到达上送时间调用计数服务接口上送数据,上送并情空缓存
+- 成功失败的次数根据返回的状态码过滤
+- 耗时统计（min,max,avg）,单次filter进入计时，结束时结算耗时 // todo
+- 流量大小(requestFlow,responseFlow) ,通过context获取每次请求响应包大小 //todo
 ### 数据结构
 ```
 /**
 * QPS Stat
 **/
-struct QPSStat {
+public class QPSStat {
+  /**
+     * 时间间隔:单位秒
+     **/
+    public Integer period;
+    /**
+     * 统计分析时间(时间戳)
+     **/
+    public Long analysisTime;
+    /**
+     * 服务器IP
+     **/
+    public String serverIP;
+    /**
+     * 服务器端口
+     **/
+    public Integer serverPort;
 
     /**
-    * 时间间隔:单位秒
-    **/
-    1:i32 period,
-
+     * 调用次数
+     **/
+    public Integer callCount;
     /**
-    * 统计分析时间(时间戳)
-    **/
-    2:i64 analysisTime,
-
-    /**
-    * 服务器IP
-    **/
-    3:string serverIP,
-
-    /**
-    * 服务器端口
-    **/
-    4:i32 serverPort,
-
-    /**
-    * 调用次数
-    **/
-    5:i32 callCount,
-
-    /**
-    * 服务名称
-    **/
-    6:string serviceName,
-
-    /**
-    * 方法名称
-    **/
-    7:string methodName,
-
-    /**
-    * 版本号
-    **/
-    8:string versionName
+     * 服务名称
+     **/
+    public String serviceName;
+ /**
+     * 方法名称
+     **/
+    public String methodName;
+/**
+     * 版本号
+     **/
+    public String versionName;
 
 }
+
 
 /**
 * 服务处理数据
 **/
-struct PlatformProcessData {
+public class PlatformProcessData {
 
     /**
     * 时间间隔:单位秒
     **/
-    1:i32 period,
+    public Integer period,
 
     /**
     * 统计分析时间(时间戳)
     **/
-    2:i64 analysisTime,
+    public Long analysisTime,
 
     /**
     * 服务名称
     **/
-    3:string serviceName,
+    public String serviceName,
 
     /**
     * 方法名称
     **/
-    4:string methodName,
+    public String methodName,
 
     /**
     * 版本号
     **/
-    5:string versionName,
+    public String versionName,
 
     /**
     * 服务器IP
     **/
-    6:string serverIP,
+    public String serverIP,
 
     /**
     * 服务器端口
     **/
-    7:i32 serverPort,
+    public String serverPort,
 
     /**
     * 平台最小耗时(单位:毫秒)
     **/
-    8:i64 pMinTime,
+    public Long pMinTime,
 
     /**
     * 平台最大耗时(单位:毫秒)
     **/
-    9:i64 pMaxTime,
+    public Long pMaxTime,
 
     /**
     * 平台平均耗时(单位:毫秒)
     **/
-    10:i64 pAverageTime,
+    public Long pAverageTime,
 
     /**
     * 平台总耗时(单位:毫秒)
     **/
-    11:i64 pTotalTime,
+    public Long pTotalTime,
 
     /**
     * 接口服务最小耗时(单位:毫秒)
     **/
-    12:i64 iMinTime,
+    public Long iMinTime,
 
     /**
     * 接口服务最大耗时(单位:毫秒)
     **/
-    13:i64 iMaxTime,
+    public Long iMaxTime,
 
     /**
     * 接口服务平均耗时(单位:毫秒)
     **/
-    14:i64 iAverageTime,
+    public Long iAverageTime,
 
     /**
     * 接口服务总耗时(单位:毫秒)
     **/
-    15:i64 iTotalTime,
+    public Long iTotalTime,
 
     /**
     * 总调用次数
     **/
-    16:i32 totalCalls,
+    public Integer totalCalls,
 
     /**
     * 成功调用次数
     **/
-    17:i32 succeedCalls,
+    public Integer succeedCalls,
 
     /**
     * 失败调用次数
     **/
-    18:i32 failCalls,
+    public Integer failCalls,
 
     /**
     * 请求的流量(单位:字节)
     **/
-    19:i32 requestFlow,
+    public Integer requestFlow,
 
     /**
     * 响应的流量(单位:字节)
     **/
-    20:i32 responseFlow
+    public Integer responseFlow
 
 }
 ```
