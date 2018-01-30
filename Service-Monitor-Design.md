@@ -7,19 +7,25 @@
 public List<Filter> load(){
         ServiceLoader<Filter> filters = ServiceLoader.load(Filter.class, FilterLoader.class.getClassLoader());
         return Lists.newArrayList(filters);
-    }``
+}
 ````
+
 - [ ] DapengContainer载入filter,注册filter
 ```
-// load
-public List<Filter> getFilters() {
-        return ImmutableList.copyOf(new FilterLoader().load());
-    }
 
-// register
-public void registerFilter(Filter filter) {
-        this.filters.add(filter);
-    }
+// filter and register
+private static final String FILTER_EXCLUDE = System.getProperty("soa.filter.exclude", "no"); //todo?
+...
+for(Filter filter : new FilterLoader().load()){
+    // todo filter
+    registerFilter(filter);
+}
+
+
+// get
+public List<Filter> getFilters() {
+       return ImmutableList.copyOf(this.filters);
+}
 ```
 - [ ] 载入到SharedChain
 ```
