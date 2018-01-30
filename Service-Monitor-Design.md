@@ -1,14 +1,40 @@
 ## 服务监控设计
 ### 设计思路
-- [ ] spi加载 Monitor filter
-- [ ] 主线程加载 filter 收集服务每次调用数据
+- [ ] 使用可控制filter列表的配置参数`soa.filter.exclude `（不配置或为空则加载全部,可选的filter需要事先约定）
+- [ ] 可获取zookeeper上的节点参数
+- [ ] ServiceLoader 加载 Monitor-filter
+```
+public List<Filter> load(){
+        ServiceLoader<Filter> filters = ServiceLoader.load(Filter.class, FilterLoader.class.getClassLoader());
+        return Lists.newArrayList(filters);
+    }``
+````
+- [ ] DapengContainer载入filter,注册filter
+```
+// load
+public List<Filter> getFilters() {
+        return ImmutableList.copyOf(new FilterLoader().load());
+    }
+
+// register
+public void registerFilter(Filter filter) {
+        this.filters.add(filter);
+    }
+```
+- [ ] 载入到SharedChain
+```
+new SharedChain(headFilter, container.getFilters(), dispatchFilter, 0)
+```
+- [ ] 主线程加载 filter 收集服务调用数据
 - [ ] 异步线程上报数据(另起线程)
 - [ ] 分钟对齐上报数据(分钟内收集,下个0秒上报)
-- [ ] 上报influxdb数据库
-### 需要统计的数据
+- [ ] 调用计数接口上报数据
+### 当前需要统计的数据
 - QPS
 - service接口调用次数统计，耗时统计
 - 请求包/响应包大小统计
+### 过滤规则
+
 ### 数据结构
 ```
 /**
