@@ -1,5 +1,5 @@
 ## 客户端异常:
-- [x] zk没启动(调用之前没起会不停报zookeeper连接错误ConnectionException，启动之后能继续执行调用。调用过程停掉不会报错)
+- [x] zk没启动(调用之前没起会不停报zookeeper连接错误ConnectionException)
 - [x] 服务没启动zk也没启动(不停报ConnectionException)
 - [x] zk启动服务没启动(返回Error-Core-002:连接失败 异常)
 - [x] 客户端连续调用服务, zk重启(不影响调用)
