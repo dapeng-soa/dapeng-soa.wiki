@@ -1,8 +1,8 @@
 ## 服务监控设计
 ### 设计思路
-- [ ] 使用可控制filter列表的配置参数`soa.filter.excludes `
-- [ ] 该参数可通过zk/环境变量的方式提供
-- [ ] 通过ServiceLoader 动态加载 filters
+- [x] 使用可控制filter列表的配置参数`soa.filter.excludes `,`soa.filter.includes`(如果一个filter在排除和加载列表同时存在，取加载列表)
+- [x] 两参数可通过zk/环境变量的方式提供
+- [x] 通过ServiceLoader 动态加载 filters
 ```
 public List<Filter> load(){
         ServiceLoader<Filter> filters = ServiceLoader.load(Filter.class, FilterLoader.class.getClassLoader());
@@ -10,7 +10,7 @@ public List<Filter> load(){
 }
 ````
 
-- [ ] DapengContainer载入filter,注册filter
+- [x] DapengContainer载入filter,注册filter
 ```
 
 // filter and register
