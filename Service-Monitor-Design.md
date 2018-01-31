@@ -1,6 +1,12 @@
 ## 服务监控设计
 ### 设计思路
-- [x] 使用可控制filter列表的配置参数`soa.filter.excludes `,`soa.filter.includes`(如果一个filter在排除和加载列表同时存在，取加载列表)
+- [x] 使用可控制filter列表的配置参数`soa.filter.excludes `,`soa.filter.includes`
+- 两种参数的优先级
+- (includes = empty  , excludes = empty) => dufault => load all
+- (includes = [f1,f2,f3] , excludes = [f1,f2,f5]) => includes
+- (includes = empty , excludes = [f1,f2,f5]) => (dufault - excludes)
+- (includes = [f1,f2,f3] , excludes = empty) => includes
+
 - [x] 两参数可通过zk/环境变量的方式提供
 - [x] 通过ServiceLoader 动态加载 filters
 ```
