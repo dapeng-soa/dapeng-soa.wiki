@@ -11,24 +11,29 @@ soa.filter.excludes=com.github.dapeng.monitor.filter.QpsFilter,com.github.dapeng
 - (includes = [f1,f2,f3] , excludes = empty) => includes
 
 - [x] 两参数可通过zk/环境变量的方式提供
-- [x] 通过ServiceLoader 动态加载 filters
+- [x] 通过ServiceLoader 动态加载 filters，load and register
 ```
-public List<Filter> load(){
-        ServiceLoader<Filter> filters = ServiceLoader.load(Filter.class, FilterLoader.class.getClassLoader());
-        return Lists.newArrayList(filters);
-}
+// search container filters
+        ServiceLoader<Filter> containerFilters = ServiceLoader.load(Filter.class, 
+       FilterLoader.class.getClassLoader());
+        for (Filter filter : containerFilters) {
+            if (included(filter)) {
+                container.registerFilter(filter);
+                init(filter);
+            }
+        }
+
+// search application filters
+        applicationCls.forEach(applicationCl -> {
+            ServiceLoader<Filter> filters = ServiceLoader.load(Filter.class, applicationCl);
+            for (Filter filter : filters) {
+                if (included(filter)) {
+                    container.registerFilter(filter);
+                    init(filter);
+                }
+            }
+        });
 ````
-
-- [x] DapengContainer载入filter,注册filter
-```
-
-// filter and register
-...
-for(Filter filter : new FilterLoader().load()){
-    // todo filter
-    registerFilter(filter);
-}
-```
 - [ ] 通过monitor-filter收集服务调用数据
 - [ ] 通过Schedule线程上报数据
 - [ ] 分钟对齐上报数据(分钟内收集,下个0秒上报)
@@ -38,12 +43,12 @@ for(Filter filter : new FilterLoader().load()){
 - service接口调用次数统计(包括成功/失败/总)，耗时统计
 - 请求包/响应包大小统计
 ### 过滤规则
-- 元数据获取`filterContext.getAttribute("context");`
+- 元数据`TransactionContext.Factory.getCurrentInstance()`
 - 每个请求进入进行过滤，在指定时间内统计服务的每个方法调用次数信息，并缓存到本地变量。
-- 在到达上送时间调用计数服务接口上送数据,上送并情空缓存
+- 在到达上送时间调用计数服务接口上送数据,上送并清空缓存
 - 成功失败的次数根据返回的状态码过滤
-- 耗时统计（min,max,avg）,单次filter进入计时，结束时结算耗时 // todo
-- 流量大小(requestFlow,responseFlow) ,通过context获取每次请求响应包大小 //todo
+- 耗时统计（min,max,avg）,单次filter进入计时，结束时结算耗时 
+- 流量大小(requestFlow,responseFlow) ,通过context获取每次请求响应包大小 
 ### 数据结构
 ```
 /**
