@@ -1,6 +1,9 @@
 ## 服务监控设计
 ### 设计思路
 - [x] 使用可控制filter列表的配置参数`soa.filter.excludes `,`soa.filter.includes`
+```
+soa.filter.excludes=com.github.dapeng.monitor.filter.QpsFilter,com.github.dapeng.monitor.filter.ServiceProcessFilter
+```
 - 两种参数的优先级
 - (includes = empty  , excludes = empty) => dufault => load all
 - (includes = [f1,f2,f3] , excludes = [f1,f2,f5]) => includes
