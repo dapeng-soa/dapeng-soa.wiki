@@ -6,16 +6,15 @@ eventBus
 ```scala
 //val event = OrderEventHelper.createPurchaseOrderEvent("PurchaseOrderApproved",purchaseOrder.id)
 
-EventBus.fireEvent(new OrderEvent("OrderCreatedAction",order.id))
+EventBus.fireEvent(new OrderEvent(OrderEvent.CREATED,order))
 
 
 ```
-静态Hepler类，方法是执行完成后，
 
-事件`AppEvent`
+事件`Event`
 -
 ```scala
-class AppEvent(val eventType:EventType,source:Any) {
+class OrderEvent(val eventType:EventType,source:Any) extends Event{
 
 }
 ```
@@ -28,10 +27,10 @@ class AppEvent(val eventType:EventType,source:Any) {
 消费者  （监听者）
 -
 ```scala
-class BuisnessConsumer extends Consumer {
+class OrderConsumer extends Consumer {
     //logger
     def init() {
-        EventBus.register(classOf[BizEvent],this)
+        EventBus.register(classOf[orderEvent],this)
     }
     
     def onEvent(event:Event) {
@@ -56,18 +55,23 @@ eventBus (manager)
 -
 ```scala
 object EventBus {
-    private val listeners:List[Consumer] = List()
+    private var consumersMap:Map[Class[_ <:Consumer],List[_ <: Consumer]] = Map()
     
     def fireEvent(event:Event){
         listeners.foreach(listenner => listenner.onEvent(event) )
     }
     
     //提供注册消费者 api
-    def register(consumer:[_ <:Consumer]){
-        listeners ++ List(consumer)
+    def register(eventClass:[_ <:Event],consmer:Consumer){
+        if(consumersMap.contains(eventClass) {
+            consumersMap +=  (eventClass -> consumersMap(eventClass) ++ List(consumer))
+        }else {
+            consumersMap +=  (eventClass -> List(consumer))
+        }
     }
 }
 ```
+
 
 ---
 
