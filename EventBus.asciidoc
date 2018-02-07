@@ -1,0 +1,115 @@
+eventBus
+-
+
+生产者 （事件源）
+-
+```scala
+//val event = OrderEventHelper.createPurchaseOrderEvent("PurchaseOrderApproved",purchaseOrder.id)
+
+EventBus.fireEvent(new OrderEvent("OrderCreatedAction",order.id))
+
+
+```
+静态Hepler类，方法是执行完成后，
+
+事件`AppEvent`
+-
+```scala
+class AppEvent(val eventType:EventType,source:Any) {
+
+}
+```
+事件包含事件源和附加信息
+事件源是在指的是各个业务`action`,
+然后还有eventType，根据一个action的不同type触发不同的动作。
+
+---
+
+消费者  （监听者）
+-
+```scala
+class BuisnessConsumer extends Consumer {
+    //logger
+    def init() {
+        EventBus.register(classOf[BizEvent],this)
+    }
+    
+    def onEvent(event:Event) {
+        event.eventType match {
+            case BizEvent.CREATED => new OrderCreatedAction(event.id).execute()
+            
+            case BizEvent.UPDATE => new OrderUpdateAction(event.id).execute()
+            
+            case BizEvent.DELETED => new OrderCreatedAction(event.id).execute()
+        }
+    }
+    
+}
+```
+消费者，即事件驱动模型中的监听者，初始化时监听`BizEvent`，并且注册自己。
+`EventBus`相当于是`Manager`的管理类。
+当监听的事件触发时，触发消费者的`onEvent`方法
+
+消费者根据事件的不同性质`eventType`，调用不同的action处理。
+
+eventBus (manager)
+-
+```scala
+object EventBus {
+    private val listeners:List[Consumer] = List()
+    
+    def fireEvent(event:Event){
+        listeners.foreach(listenner => listenner.onEvent(event) )
+    }
+    
+    //提供注册消费者 api
+    def register(consumer:[_ <:Consumer]){
+        listeners ++ List(consumer)
+    }
+}
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
