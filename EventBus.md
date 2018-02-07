@@ -6,7 +6,7 @@ eventBus
 ```scala
 //val event = OrderEventHelper.createPurchaseOrderEvent("PurchaseOrderApproved",purchaseOrder.id)
 
-EventBus.fireEvent(new OrderEvent(OrderEvent.CREATED,order))
+EventBus.fireEvent(OrderEvent(OrderEvent.CREATED,order))
 
 
 ```
