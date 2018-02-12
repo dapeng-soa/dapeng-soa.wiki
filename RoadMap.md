@@ -6,6 +6,70 @@
 - [ ] 完善测试demo.
 `目前已经覆盖了完整的正常路径测试. 但异常路径测试还没覆盖.`
 - [ ] java异步服务,元数据获取代码生成oom
+```
+方案(使用伪异步来避免使用JDK通用线程池):
+@Override
+public CompletableFuture<getServiceMetadata_result> apply(I iface, getServiceMetadata_args args) {
+   getServiceMetadata_result result = new getServiceMetadata_result();
+   return CompletableFuture.supplyAsync(() -> {
+       try (InputStreamReader isr = new InputStreamReader(GoodsAdminServiceCodec.class.getClassLoader().getResourceAsStream("com.today.api.goods.service.GoodsAdminService.xml"));
+             BufferedReader in = new BufferedReader(isr)) {
+                    int len = 0;
+                    StringBuilder str = new StringBuilder("");
+                    String line;
+                    while ((line = in.readLine()) != null) {
+
+                        if (len != 0) {
+                            str.append("\r\n").append(line);
+                        } else {
+                            str.append(line);
+                        }
+                        len++;
+                    }
+                    result.success = str.toString();
+
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    result.success = "";
+                }
+
+                return result;
+    });
+}
+==>
+@Override
+public CompletableFuture<getServiceMetadata_result> apply(I iface, getServiceMetadata_args args) {
+   getServiceMetadata_result result = new getServiceMetadata_result();
+
+   CompletableFuture<getServiceMetadata_result> completableFutureResult = 
+                    new CompletableFuture<getServiceMetadata_result>();
+
+   try (InputStreamReader isr = new InputStreamReader(GoodsAdminServiceCodec.class.getClassLoader().getResourceAsStream("com.today.api.goods.service.GoodsAdminService.xml"));
+       BufferedReader in = new BufferedReader(isr)) {
+                    int len = 0;
+                    StringBuilder str = new StringBuilder("");
+                    String line;
+                    while ((line = in.readLine()) != null) {
+
+                        if (len != 0) {
+                            str.append("\r\n").append(line);
+                        } else {
+                            str.append(line);
+                        }
+                        len++;
+                    }
+                    result.success = str.toString();
+
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    result.success = "";
+                }
+
+   completableFutureResult.complete(result);
+   return completableFutureResult;
+
+}
+```
 - [ ] json支持thrift压缩二进制协议
 - [ ] 配置中心/IDL基本配置项(超时,路由,负载均衡)
 - [ ] zk改造
