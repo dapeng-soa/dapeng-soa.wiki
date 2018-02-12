@@ -1,3 +1,4 @@
+# 2.0.1-SNAPSHOT
 ## 框架
 - [ ] DDD事件IDL模型
 - [X] DDD事件总线
