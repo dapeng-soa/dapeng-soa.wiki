@@ -1,5 +1,13 @@
 Features
+所有可配置项,皆有多种途径进行配置.优先级从大到小分别为:
+1. Invocation中设置值, 每次服务调用可以设置不同值
+2. Option中设置值(命令行启动参数或者环境变量)
+3. 配置中心配置值
+4. IDL中配置值
+4. 默认值
 
+- [ ] 超时处理
+ 
 - [ ] [客户端超时配置](#)
 
   1、超时时间从zookeeper配置获取（路径：/soa/config/service/serviceKey,data:clientTimeout=10000;serverTimeout=10000; ）
