@@ -6,7 +6,7 @@
 - [X] 异步接口参数保持跟同步一致
 - [ ] 完善测试demo.
 `目前已经覆盖了完整的正常路径测试. 但异常路径测试还没覆盖.`
-- [ ] java异步服务,元数据获取代码生成oom
+- [X] java异步服务,元数据获取代码生成oom
 ```
 方案(使用伪异步来避免使用JDK通用线程池):
 @Override
@@ -71,7 +71,7 @@ public CompletableFuture<getServiceMetadata_result> apply(I iface, getServiceMet
 
 }
 ```
-- [ ] json支持thrift压缩二进制协议
+- [X] json支持thrift压缩二进制协议
 - [ ] 配置中心/IDL基本配置项(超时,路由,负载均衡)
 - [ ] zk改造
 
