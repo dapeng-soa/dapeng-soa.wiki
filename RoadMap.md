@@ -1,6 +1,6 @@
 # 2.0.1-SNAPSHOT - February 2018
 ## 框架
-- [ ] DDD事件IDL模型
+- [X] DDD事件IDL模型
 - [X] DDD事件总线
      - [事件方案](https://www.zybuluo.com/zane123/note/1048675)
 - [X] 异步接口参数保持跟同步一致
@@ -80,7 +80,7 @@ public CompletableFuture<getServiceMetadata_result> apply(I iface, getServiceMet
 
 - [X] 服务接口页面结构体弹窗显示
 - [X] 服务接口页面,接口返回描述错误
-- [ ] 支持事件结构体的展示
+- [X] 支持事件结构体的展示
 - [ ] 服务接口权限配置
 
 ## source compose
@@ -129,6 +129,8 @@ e5 9c a8 0b 00 02 00 00 00 03 e5 9c a8 0b 00 03  ................
 服务治理-cmd
 
 服务依赖,
+
+
 # 2.0.3-SNAPSHOT - April 2018
 服务治理-gui
 
