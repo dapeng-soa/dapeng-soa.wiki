@@ -86,6 +86,7 @@ public CompletableFuture<getServiceMetadata_result> apply(I iface, getServiceMet
 ## source compose
 
 - [ ] 支持git submodule模式
+- [ ] 忽略对github的推送
 
 ## 工具
 
