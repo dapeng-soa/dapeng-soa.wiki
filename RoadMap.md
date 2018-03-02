@@ -74,7 +74,7 @@ zk改造
 - [ ] 服务分组
 - [ ] 服务依赖(根据元数据去描述服务依赖)
 
-## source compose
+source compose
 - [ ] 支持git submodule模式
 - [ ] 忽略对github的推送
 
