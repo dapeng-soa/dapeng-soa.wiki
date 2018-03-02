@@ -66,7 +66,16 @@ e5 9c a8 0b 00 02 00 00 00 03 e5 9c a8 0b 00 03  ................
 # 2.0.2-SNAPSHOT - March 2018
 服务监控重构
 
+事件机制方案?
+ 发送端,支持根据annotation生成元数据
+ 接收端,代码生成能引用jar包的thrift?
+
+zk改造 
+
 配置中心-cmd
+- [ ] 负载均衡
+- [ ] timeout
+- [ ] 服务路由
 
 服务依赖
 
@@ -74,6 +83,7 @@ sourceCompose改造
 
 # 2.0.3-SNAPSHOT - April 2018
 配置中心-gui
+- [ ] 限流
 
 日志
 
