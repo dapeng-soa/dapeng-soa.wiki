@@ -75,8 +75,8 @@ zk改造
 - [ ] 服务依赖(根据元数据去描述服务依赖)
 
 source compose
-- [ ] 支持git submodule模式
-- [ ] 忽略对github的推送
+- [X] 支持git submodule模式
+- [X] 忽略对公共镜像的推送
 
 # 2.0.3-SNAPSHOT - April 2018
 配置中心-gui
@@ -94,7 +94,8 @@ source compose
 开发者手册
 
 服务治理
-
+- [ ]熔断
+- [ ]降级
 
 部署平台
 
@@ -106,8 +107,7 @@ source compose
 灰度发布支持
 
 服务拓扑
-- [ ]熔断
-- [ ]降级
+
 
 监控平台??
 
