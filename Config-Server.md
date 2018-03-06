@@ -27,6 +27,7 @@ Invocation可设置客户端超时时间, 需在
 ## 负载均衡策略配置
 该配置项为客户端专用配置, 支持Option/zk/默认值.
 `soa.client.loadbalance`
+
 配置值有:`Random`/`RoundRobin`/`LeastActive`/`ConsistentHash`
 
 ```
