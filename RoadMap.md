@@ -56,13 +56,16 @@ e5 9c a8 0b 00 02 00 00 00 03 e5 9c a8 0b 00 03  ................
 ```
 
 # 2.0.2-SNAPSHOT - March 2018
-服务监控重构
+服务监控重构-Stru
 
-事件机制方案?
+事件机制方案-Jack
  发送端,支持根据annotation生成元数据
  接收端,代码生成能引用jar包的thrift?
 
-zk改造 
+zk改造
+- [ ] 弱引用
+- [ ] 代码生成
+- [ ] zk连接优化 
 
 配置中心-cmd
 - [ ] 负载均衡
@@ -78,15 +81,20 @@ source compose
 - [X] 支持git submodule模式
 - [X] 忽略对公共镜像的推送
 
+运维:
+日志压缩,备份
+
 # 2.0.3-SNAPSHOT - April 2018
-配置中心-gui
+[配置中心](https://github.com/dapeng-soa/dapeng-soa/wiki/%E7%AE%A1%E7%90%86%E4%B8%AD%E5%BF%83)-gui(服务管理部分)
+配置中心-CMD
 - [ ] 限流
 
 分布式事务重构
 
-日志
+日志分析(ELK,框架日志优化)
 
 调用链跟踪
+服务染色
 
 线上诊断集成
 
@@ -107,7 +115,6 @@ source compose
 灰度发布支持
 
 服务拓扑
-
 
 监控平台??
 
