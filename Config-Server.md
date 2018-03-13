@@ -4,25 +4,28 @@
 2. Option中设置值(命令行启动参数或者环境变量)
 3. 配置中心配置值
 4. IDL中配置值
-4. 默认值
+5. 默认值
+
+容器启动后, 会根据上述2,4的具体配置值以及优先级决定每个服务以及每个方法的超时值, 并上送至配置中心(zk). 此后, 超时值的变化通过配置中心来反映, 但优先采用Invocation设置的值.
 
 ## 超时处理
-Invocation可设置客户端超时时间, 需在 
-- [ ] [客户端超时配置](#)
+### IDL超时设置
+超时时间在IDL上可以配置到Service以及Method两个粒度. 优先采用Method的超时时间.
+```
+service DemoService {
 
-  1、超时时间从zookeeper配置获取（路径：/soa/config/service/serviceKey,data:clientTimeout=10000;serverTimeout=10000; ）
+  void method1()(timeout="10s")
+	
+}(timeout="800ms")
+```
+### ZK超时设置
+这个值作为/soa/runtime/services/{serviceName}节点对应的data值.
+timeout/800ms,createSupplier:100ms,modifySupplier:200ms;
 
-  2、没有的话从环境变量拿
-
-  3、都拿不到才拿默认值
-- [ ] [服务端超时配置](#)
- 
-  1、同步：收到请求的时候打一个时间戳，处理请求的时候判断是否已超时，超时就不要处理了。
-  RESP result = (RESP) syncFunction.apply(iface, args); 
-
-  2、异步：与客户端一样，使用队列和定时器
-
-  3、获取超时时间的方式和客户端一致
+### Option超时设置
+soa.timeout=800ms,createSupplier:100ms,modifySupplier:200ms
+OR
+soa.timeout=800ms
 
 ## 负载均衡策略配置
 该配置项为客户端专用配置, 支持Option/zk/默认值.
