@@ -14,7 +14,9 @@
                          |
                           --->{host}:{port}:{version}
 ```
-> 其中,全局配置项放在/soa/runtime/services节点, 具体服务的配置值放在/soa/runtime/services/{serviceName}
+> 其中,全局配置项放在/soa/runtime/services节点
+
+> 具体服务的配置值放在/soa/runtime/services/{serviceName}
 
 ## 超时处理
 容器启动后, 会根据上述2,4的具体配置值以及优先级决定每个服务以及每个方法的超时值, 并上送至配置中心(zk). 此后, 超时值的变化通过配置中心来反映, 但优先采用Invocation设置的值.
