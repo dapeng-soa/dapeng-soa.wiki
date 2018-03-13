@@ -14,6 +14,7 @@
                          |
                           --->{host}:{port}:{version}
 ```
+> 其中,全局配置项放在/soa/runtime/services节点, 具体服务的配置值放在/soa/runtime/services/{serviceName}
 
 ## 超时处理
 容器启动后, 会根据上述2,4的具体配置值以及优先级决定每个服务以及每个方法的超时值, 并上送至配置中心(zk). 此后, 超时值的变化通过配置中心来反映, 但优先采用Invocation设置的值.
@@ -28,18 +29,38 @@ service DemoService {
 ```
 ### ZK超时设置
 这个值作为/soa/runtime/services/{serviceName}节点对应的data值.
-timeout/800ms,createSupplier:100ms,modifySupplier:200ms;
+> timeout/800ms,createSupplier:100ms,modifySupplier:200ms;
 
 ### Option超时设置
-soa.timeout=800ms,createSupplier:100ms,modifySupplier:200ms
+> soa.timeout=800ms,createSupplier:100ms,modifySupplier:200ms
+
 OR
-soa.timeout=800ms
+> soa.timeout=800ms
 
 ## 负载均衡策略配置
 该配置项为客户端专用配置, 支持Option/zk/默认值.
-`soa.client.loadbalance`
 
 配置值有:`Random`/`RoundRobin`/`LeastActive`/`ConsistentHash`
+
+### IDL负载均衡设置
+负载均衡策略在IDL上可以配置到Service以及Method两个粒度. 优先采用Method的策略.
+```
+service DemoService {
+
+  void method1()(loadbalance="Random")
+	
+}(loadbalance="LeastActive")
+```
+### ZK负载均衡设置
+这个值作为/soa/runtime/services/{serviceName}节点对应的data值.
+> loadbalance/LeastActive,createSupplier:Random,modifySupplier:RoundRobin;
+
+### Option负载均衡设置
+> soa.loadbalance=LeastActive,createSupplier:Random,modifySupplier:RoundRobin
+
+OR
+> soa.loadbalance=LeastActive
+
 
 ## 路由策略
 访问控制: 黑白名单
