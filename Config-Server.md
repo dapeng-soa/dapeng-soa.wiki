@@ -8,18 +8,21 @@
 
 `ZK数据结构`
 ```
-/soa/runtime/services(global configs)
+/soa/config/services[global configs]
                |
-                --->{serviceName}(service configs)
+                --->{serviceName}[service configs]
                          |
-                          --->{host}:{port}:{version}
+                          --->{host}:{port}:{version}[service configs for host]
 ```
-> 其中,全局配置项放在/soa/runtime/services节点
+> 其中,全局配置项放在/soa/config/services节点
 
-> 具体服务的配置值放在/soa/runtime/services/{serviceName}
+> 具体服务的配置值放在/soa/config/services/{serviceName}
+
+> 针对特定Host的服务的配置值放在/soa/config/services/{serviceName}/{host}:{port}:{version}
+
+全局配置信息会写入到配置库中, 由配置中心监听zk的启动, 在zk启动的时候把配置信息写入到zk的全局配置节点中.
 
 ## 超时处理
-容器启动后, 会根据上述2,4的具体配置值以及优先级决定每个服务以及每个方法的超时值, 并上送至配置中心(zk). 此后, 超时值的变化通过配置中心来反映, 但优先采用Invocation设置的值.
 ### IDL超时设置
 超时时间在IDL上可以配置到Service以及Method两个粒度. 优先采用Method的超时时间.
 ```
