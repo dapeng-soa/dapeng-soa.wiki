@@ -6,9 +6,8 @@
 4. IDL中配置值
 5. 默认值
 
-容器启动后, 会根据上述2,4的具体配置值以及优先级决定每个服务以及每个方法的超时值, 并上送至配置中心(zk). 此后, 超时值的变化通过配置中心来反映, 但优先采用Invocation设置的值.
-
 ## 超时处理
+容器启动后, 会根据上述2,4的具体配置值以及优先级决定每个服务以及每个方法的超时值, 并上送至配置中心(zk). 此后, 超时值的变化通过配置中心来反映, 但优先采用Invocation设置的值.
 ### IDL超时设置
 超时时间在IDL上可以配置到Service以及Method两个粒度. 优先采用Method的超时时间.
 ```
@@ -33,10 +32,15 @@ soa.timeout=800ms
 
 配置值有:`Random`/`RoundRobin`/`LeastActive`/`ConsistentHash`
 
-```
+## 路由策略
 访问控制: 黑白名单
-服务降级/熔断
-流量控制: 异步客户端强制休眠, 服务端多维度RateLimit([redis](https://redis.io/commands/INCR#pattern-rate-limiter)),[Guava Rate Limit](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/util/concurrent/RateLimiter.html)
-服务调用跟踪/服务染色
-部署管理:
+
+
+## ZK数据结构
+```
+/soa/runtime/services(global configs)
+               |
+                --->{serviceName}(service configs)
+                         |
+                          --->{host}:{port}:{version}
 ```
