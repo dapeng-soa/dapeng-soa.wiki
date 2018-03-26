@@ -40,3 +40,9 @@
 ``` [javax.management.openmbean.CompositeDataSupport(compositeType=javax.management.openmbean.CompositeType(name=java.lang.management.MemoryUsage,items=((itemName=committed,itemType=javax.management.openmbean.SimpleType(name=java.lang.Long)),(itemName=init,itemType=javax.management.openmbean.SimpleType(name=java.lang.Long)),(itemName=max,itemType=javax.management.openmbean.SimpleType(name=java.lang.Long)),(itemName=used,itemType=javax.management.openmbean.SimpleType(name=java.lang.Long)))),contents={committed=134217728, init=134217728, max=134217728, used=134217448})]
 
 ```
+
+## 6. 服务调用/流量情况
+- [ ] 调用次数
+- [ ] 调用耗时
+- [ ] 请求响应流量
+> 流量及调用监控默认保留30条数据,mbean->ContainerRuntimeInfo提供两个获取方法`getServiceFlow(),getServiceInvoke()`,默认获取5条数据。可指定条数和方法名纬度筛选。
