@@ -1,0 +1,32 @@
+
+## 1. 服务基本信息:
+ 容器版本号/服务版本
+ 
+## 2. 业务线程池监控:
+- [ ] 线程池状态(shutdown/terminted)
+- [ ] 线程数(活动线程数/总线程数)
+- [ ] 任务状态(等待任务数/已完成任务数/总任务数)
+
+## 3. 日志监控:
+- [ ] 日志级别获取
+- [ ] 日志级别修改
+
+## 4. db监控(主要通过druid提供的监控能力):
+- [X] 连接池状态:com.alibaba.druid:id=447144896,type=DruidDataSource
+```
+{
+    CreateTime:"2018-03-23 00:04:21",
+    ActiveCount:0,
+    PoolingCount:1,
+    CreateCount:152,
+    DestroyCount:150,
+    CloseCount:769083,
+    ConnectCount:769084,
+    Connections:[
+        {ID:1317606594, ConnectTime:"2018-03-25 18:21:30", UseCount:13, LastActiveTime:"2018-03-25 18:26:01"}
+    ]
+}
+```
+- [X] com.alibaba.druid:type=DruidDataSourceStat, 更加详细的信息, 稍微静态一点, 有最后一次错误的情况
+
+## 5. 堆内存监控
