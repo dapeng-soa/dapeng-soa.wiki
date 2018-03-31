@@ -1,4 +1,4 @@
-##功能
+## 功能
 1、Command：modifyZkData  -设置某个zk节点的值
 
 	Usage:
