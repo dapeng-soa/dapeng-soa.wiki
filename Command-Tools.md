@@ -1,8 +1,11 @@
 ## 功能
 list - 列出所有的命令以及简要说明
-每个指令的-h参数, 显示详细使用说明
-1、Command：modifyZkData  -设置某个zk节点的值
 
+每个指令的-h参数, 显示详细使用说明
+
+
+1、Command：modifyZkData  -设置某个zk节点的值
+```
 	Usage:
         modifyZkData -h
          or
@@ -17,6 +20,7 @@ list - 列出所有的命令以及简要说明
 
 	example:modifyZkData /soa/config/service/com.isuwang.soa.service.AdminService 
  timeout=10000:loadBalance=random
+```
 
 2、Command:getZkInfo  -获取某个zk节点的值
 
