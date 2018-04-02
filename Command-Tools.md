@@ -2,13 +2,19 @@
 1、Command：modifyZkData  -设置某个zk节点的值
 
 	Usage:
-	modifyZkData [-p path][-d data]
+        modifyZkData -h
+         or
+	modifyZkData path data
 
-	Options:
-	[-p path] -设置的节点路径
-	[-d data] -设置的节点数据
+	Params:
+	path -设置的节点路径
+	data -设置的节点数据
 
-	example:modifyZkData -p /soa/config/service/com.isuwang.soa.service.AdminService -d timeout=10000:loadBalance=random
+        Execptions:
+        runtime节点不允许修改
+
+	example:modifyZkData /soa/config/service/com.isuwang.soa.service.AdminService 
+ timeout=10000:loadBalance=random
 
 2、Command:getZkInfo  -获取某个zk节点的值
 
