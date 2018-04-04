@@ -47,3 +47,7 @@
 - [x] 调用耗时
 - [x] 请求响应流量
 > 流量及调用监控默认保留30条数据,mbean->ContainerRuntimeInfo提供两个获取方法`getServiceFlow(),getServiceInvoke()`,默认获取5条数据。可指定条数和方法名纬度筛选。
+
+## 容器内netty连接数监控
+- [ ] 当前连接数
+- [ ] 已关闭的连接数
