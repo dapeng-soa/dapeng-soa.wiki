@@ -1,4 +1,7 @@
-
+# dapeng Container内jmx监控Mbean  
+```
+com.github.dapeng:name=containerRuntimeInfo
+```
 ## 1. 服务基本信息:
 - [ ] 容器版本号/服务版本
 - [ ] 启动服务监控/关闭服务监控
@@ -8,11 +11,25 @@
 - [X] 线程数(活动线程数/总线程数)
 - [X] 任务状态(等待任务数/已完成任务数/总任务数)
 
-## 3. 日志监控:
+## 3. 服务调用/流量情况
+- [x] 调用次数
+- [x] 调用耗时
+- [x] 请求响应流量
+
+## 4.容器内netty连接数监控
+- [x] 当前连接数
+- [x] 历史总连接数
+- [x] 已关闭的连接数
+```
+Dapeng Netty Connections [ Active / Total / Inactive ] ==> [ 2 / 3 / 1 ]
+```
+# 三方Mbean  
+
+## 5. 日志监控:
 - [X] 日志级别获取
 - [X] 日志级别修改
 
-## 4. db监控(主要通过druid提供的监控能力):
+## 6. db监控(主要通过druid提供的监控能力):
 - [X] 连接池状态:com.alibaba.druid:id=447144896,type=DruidDataSource
 ```
 {
@@ -30,7 +47,7 @@
 ```
 - [X] com.alibaba.druid:type=DruidDataSourceStat, 更加详细的信息, 稍微静态一点, 有最后一次错误的情况
 
-## 5. 堆内存监控
+## 7. 堆内存监控
 包括各个区的内存使用情况
 - [X] 当前使用情况
 ```
@@ -41,14 +58,3 @@
 ``` [javax.management.openmbean.CompositeDataSupport(compositeType=javax.management.openmbean.CompositeType(name=java.lang.management.MemoryUsage,items=((itemName=committed,itemType=javax.management.openmbean.SimpleType(name=java.lang.Long)),(itemName=init,itemType=javax.management.openmbean.SimpleType(name=java.lang.Long)),(itemName=max,itemType=javax.management.openmbean.SimpleType(name=java.lang.Long)),(itemName=used,itemType=javax.management.openmbean.SimpleType(name=java.lang.Long)))),contents={committed=134217728, init=134217728, max=134217728, used=134217448})]
 
 ```
-
-## 6. 服务调用/流量情况
-- [x] 调用次数
-- [x] 调用耗时
-- [x] 请求响应流量
-> 流量及调用监控默认保留30条数据,mbean->ContainerRuntimeInfo提供两个获取方法`getServiceFlow(),getServiceInvoke()`,默认获取5条数据。可指定条数和方法名纬度筛选。
-
-## 容器内netty连接数监控
-- [x] 当前连接数
-- [x] 历史总连接数
-- [x] 已关闭的连接数
