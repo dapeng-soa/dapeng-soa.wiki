@@ -37,15 +37,15 @@ web	service1	service2	service3	service4
 
 使用范例:
 ```
-        InvocationContext context = InvocationContextFactory.getInvocationContext();
+InvocationContext context = InvocationContextFactory.getInvocationContext();
 
-        context.calleeIp("....");
-        context.timeout(10s);
+context.calleeIp("....");
+context.timeout(10s);
 
-        someclient.somethod();
+someclient.somethod();
 
-        context.getLastInvocationInfo().calleeIp();
-        context.getLastInvocationInfo().getTid();
+context.getLastInvocationInfo().calleeIp();
+context.getLastInvocationInfo().getTid();
 ```
 
 ```
