@@ -240,6 +240,95 @@ public interface InvocationContext {
 }
 ```
 
+## InvocationContextProxy
+用于用户传递信息, 用户在调用服务之前, 会回调proxy的方法来设置SoaHeader的值. 用法示例:
+```
+public class ServiceInvocationProxy implements InvocationContextImpl.InvocationContextProxy {
+
+    public void init() {
+        InvocationContextImpl.Factory.setInvocationContextProxy(this);
+    }
+
+    public void destroy() {
+    }
+
+    @Override
+    public Optional<String> callerMid() {
+        return Optional.of("eywa");
+    }
+
+    @Override
+    public Map<String, String> cookies() {
+        return new HashMap<>(16);
+    }
+
+    @Override
+    public Optional<Long> userId() {
+        LoginUser loginUser = UserSessionHelper.getCurrentLoginUser();
+        if (loginUser != null) {
+            return Optional.of(loginUser.getStaffId().longValue());
+        }
+        return Optional.empty();
+    }
+
+    @Override
+    public Optional<Long> operatorId() {
+        LoginUser loginUser = UserSessionHelper.getCurrentLoginUser();
+        if (loginUser != null) {
+            return Optional.of(loginUser.getStaffId().longValue());
+        }
+        return Optional.empty();
+    }
+
+    @Override
+    public Optional<String> sessionTid() {
+        return Optional.of(DapengUtil.generateTid());
+    }
+
+    @Override
+    public Optional<String> userIp() {
+        return Optional.ofNullable(UserSessionHelper.getIpAddress());
+    }
+}
+```
+```
+public interface InvocationContextProxy {
+        /**
+         * 服务会话Id
+         * @return
+         */
+        Optional<String> sessionTid();
+
+        /**
+         * 服务会话发起者Ip
+         * @return
+         */
+        Optional<String> userIp();
+
+        /**
+         * 服务会话发起者id, 特指前台用户
+         * @return
+         */
+        Optional<Long> userId();
+
+        /**
+         * 服务会话发起者id, 特指后台用户
+         * @return
+         */
+        Optional<Long> operatorId();
+
+        /**
+         * 调用源
+         * @return
+         */
+        Optional<String> callerMid();
+
+        /**
+         * 自定义信息
+         */
+        Map<String, String> cookies();
+    }
+```
 ## SoaHeader
 SoaHeader用于包装需传递到服务提供方的信息.
 ```
@@ -322,6 +411,11 @@ public class SoaHeader {
      * 当前过程所属序列号
      */
     private Optional<Integer> transactionSequence = Optional.empty();
+
+    /**
+     * 添加备用字段，可以自定义传递消息
+     */
+    private Map<String, String> cookies;
 }
 ```
 
