@@ -25,11 +25,12 @@ web	service1	service2	service3	service4
 5. sessionTid: 由服务发起者创建的全局唯一id, 通过InvocationContext传递,用于跟踪一次完整的服务调用过程. 当SessionTid为0时，服务实现端会使用当前创建的Tid作为sessionTid
 6. callee信息, 通过InvocationContext的lastInfo返回:
 ```
-   6.1 calleeId: 服务全限定名, serviceName:method:version, web->URL, script, task
-   6.2 calleeUri: ip:port
-   6.3 calleeTid: 服务被调者的tid
-   6.4 calleeTime1,//服务提供方消耗时间（从接收到请求 到 发送响应）,单位毫秒
-   6.5 calleeTime2,//服务提供方消耗时间（从开始处理请求到处理请求完成）,单位毫秒
+   6.1 calleeMid: 服务全限定名, serviceName:method:version, web->URL, script, task
+   6.2 calleeIp: ip
+   6.3 calleePort: port
+   6.4 calleeTid: 服务被调者的tid
+   6.5 calleeTime1,//服务提供方消耗时间（从接收到请求 到 发送响应）,单位毫秒
+   6.6 calleeTime2,//服务提供方消耗时间（从开始处理请求到处理请求完成）,单位毫秒
 ```
 
 ## InvocationContext
