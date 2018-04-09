@@ -6,12 +6,7 @@ web	service1	service2	service3	service4
            |                |_____________________________m4()
            |______________________________m3()
 ```
-1. 服务session: 如上图是三个服务会话,由服务发起者(web)三次服务调用引发的一系列服务调用:
-```
-  1.1 web->m1
-  1.2 web->m2->m4
-  1.3 web->m3
-```
+1. 服务session: 如上图是一个服务会话,由服务发起者(web)一次服务调用引发的一系列服务调用.
 2. 服务调用者: 单次服务调用的调用端(例如对于1.2的服务会话中, web以及service2都是服务调用端),对应信息有caller的相关字段
 3. 服务发起者: 服务调用的最初发起者, 发起者也是调用者, 但是它调用的服务可能引发一连串的服务调用(也就是一次服务会话), 从而产生若干服务调用者. 上图三个服务会话的发起者都是web层, 对应信息有userId,userIp
 4. caller信息:
@@ -378,7 +373,7 @@ public class SoaHeader {
     /**
      * 调用者ip
      */
-    private String callerIp;
+    private Optional<String> callerIp = Optional.empty();
     /**
      * 调用者port, 只有在dapeng容器内才需要设置这个值
      */
@@ -450,7 +445,7 @@ public class TransactionContext {
     /**
      * 调用者ip
      */
-    private String callerIp;
+    private Optional<String> callerIp = Optional.empty();
     /**
      * 调用者port, 只有dapeng服务作为调用者的时候才有这个值
      */
