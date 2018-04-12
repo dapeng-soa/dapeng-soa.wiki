@@ -483,6 +483,20 @@ public class TransactionContext {
     private Integer currentTransactionId = 0;
 }
 ```
+## MDC设置
+1. 第一个inboundHandler(SoaMsgDecoder)设置IO线程的MDC值, 最后一个inboundHandler(SoaServerHandler)清除IO线程的MDC值.
+2. 在第一个outboundHandler(SoaMsgEncoder)中设置IO线程的MDC值, 最后一个outboundHandler(SoaMsgEncoder)中清除IO线程的MDC值
+3. 在Filter中, 添加一个LogFilter,判断服务端同步还是异步:
+ ```
+服务端同步:
+在LogFilter::onEntry中设置业务线程以及应用的MDC值(虽然在同一个线程, 但是不同classLoader), 在onExit中清除MDC值
+```
+```
+服务端异步: 
+在LogFilter::onEntry中设置业务线程以及应用的MDC值(虽然在同一个线程, 但是不同classLoader),在onEntry返回后清除MDC值.
+由于是异步,在onExit中是另外一个线程. 故需要重新设置业务线程以及应用的MDC值,并最终在整个filter走完后清除MDC值
+```
+
 ## 日志格式
 
 
