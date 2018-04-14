@@ -3,8 +3,8 @@
 com.github.dapeng:name=containerRuntimeInfo
 ```
 ## 1. 服务基本信息:
-- [ ] 容器版本号/服务版本
-- [ ] 启动服务监控/关闭服务监控
+- [x] 容器版本号/服务版本
+- [x] 启动服务监控/关闭服务监控
  
 ## 2. 业务线程池监控:
 - [X] 线程池状态(shutdown/terminted)
