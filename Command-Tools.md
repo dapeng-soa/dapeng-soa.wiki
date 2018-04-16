@@ -18,7 +18,7 @@ data -设置的节点数据
 Execptions:
 runtime节点不允许修改
 
-example:modifyZkData /soa/config/service/com.isuwang.soa.service.AdminService timeout=10000:loadBalance=random
+example:mzkd /soa/config/service/com.isuwang.soa.service.AdminService timeout=10000:loadBalance=random
 ```
 
 2、Command:getZkInfo  -获取某个zk节点的值
