@@ -4,12 +4,12 @@ list - 列出所有的命令以及简要说明
 每个指令的-h参数, 显示详细使用说明
 
 
-1、Command：modifyZkData  -设置某个zk节点的值
+1、Command：mzkd  -设置某个zk节点的值
 ```
 Usage:
-modifyZkData -h
+mzkd -h
 or
-modifyZkData path data
+mzkd path data
 
 Params:
 path -设置的节点路径
