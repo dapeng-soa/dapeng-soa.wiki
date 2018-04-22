@@ -35,16 +35,16 @@ max_interval = 86400,80000 # 每天请求书不超过8万
 struct CounterNode {
   i16 app_id;  // app 被映射为 16bit id
   i16 rule_type_id;  // rule_type_id 被映射为 16bit id
-  i32 key;
-  i32 timestamp;  // unix epoch, seconds since 1970.
-  i32 min_count;  
-  i32 mid_count;
-  i32 max_count;
+  i32 key;  // ip, userId, callerMid etc.
+  i32 timestamp;  // last updated unix epoch, seconds since 1970.
+  i32 min_count;  // min interval counter
+  i32 mid_count;  // mid interval counter
+  i32 max_count;  // max interval counter
 }
 hash(node) = (app_id << 16 | rule_type_id) ^ key
 ```
 
-我们使用共享内存来存储上述的CounterNode，每个Node为24字节，整个内存结构如下：
+我们使用共享内存来存储上述的CounterNode，每个Node为24字节，整个共享内存结构如下：
 
 1. Root Page: 4K 存储基本的信息： 
   * i16 version 目前版本号为 1
@@ -68,6 +68,10 @@ DictionaryItem 按照字符串的大小进行排序，目的是便于进行查�
    * i32 hash
    * i16 nodes
    * i16 * 3 reversed
+   * CounterNode * 42 
+
+目标：使用64M 共享内存，可以管理64K个 NodePage， 最多可以支持2.75M 个 CounterNode。由于设置了64K个Hash分散，尽可能避免Hash冲突，提高操作效率。
+
   
 ## boolean reportAndCheck(String app, String rule_type, int key)
 1. 首先检查app/rule_type等本地是否已经有映射的ID，如果没有，则需要从共享内存中查找（或新建ID）
