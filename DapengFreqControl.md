@@ -19,7 +19,8 @@ max_interval = 86400,80000 # 每天请求书不超过8万
   * callerMid 按 callMid 限流。 由于callerMid 是字符串，实际按照其 hashCode 进行限流。（具有相同的hashCode的callerMid被归一处理）
   * userIp 按 userIp 进行限流
   * userId 按 userId 进行限流
-
+* 对每一个服务，可以配置多个rule，例如，可以按照 callerIp 进行限流，可以按照 callerMid 进行限流，也可以同时进行限流。
+* 支持动态的更新限流规则。
 
 # API
 `boolean reportAndCheck(String app, String rule_type, int key)`
