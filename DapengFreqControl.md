@@ -60,7 +60,7 @@ struct DictionaryItem {
   i16 id;
   i16 utf8offset; // DictionaryData[ 2 * utf8offset ] 处开始存储这个字符串。
 }
-DictionaryItem 按照字符串的大小进行排序，目的是便于进行查找。分配新ID时，需要对 RootPageLock 进行加锁。
+DictionaryItem 分配新ID时，需要对 RootPageLock 进行加锁。
 ```
 
 3. Dictionary Data: 128K：作为 Dictionay Root中的utf8offset。每个字符串以utf8编码，最后补0. 
