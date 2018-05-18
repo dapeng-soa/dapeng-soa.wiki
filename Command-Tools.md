@@ -1,100 +1,86 @@
-## 功能
-list - 列出所有的命令以及简要说明
+## 1.普通使用方式:  
+    > cd dist  
+    > java -jar cli.jar
 
-每个指令的-h参数, 显示详细使用说明
+## 2.脚本调用方式:  
+###    2.1 单指令脚本调用:  
+        > cd dist  
+        > java -jar cli.jar service -list  
+ 
+###   2.2 指令集(指令用'=_='隔开)脚本调用:  
+        > cd dist  
+        > java -jar cli.jar service -list=_=set -zkhost 10.10.10.45:2181
+        
+###   2.3 文件指令集(文件中一条指令占一行，如文件 cmd_list.cmd)脚本调用:  
+        > cd dist  
+        > java -jar cli.jar cmd_list.cmd
+       
+###   2.4 指定环境变量[soa.zookeeper.host]启动:   
+        > java -Dsoa.zookeeper.host=10.10.10.45:2181 -jar cli.jar service -list   
 
+## 3. 命令使用说明:    
+    
+###    1. zk 命令使用说明[zookeeper   节点相关的操作]  
+     1.1  zk -get [path]                             获得zk某个节点的数据
+     1.2  zk -set [path] -d [data]                   设置zk某个节点的数据
+     1.3  zk -nodes [path]                           获取zk节点下的子节点列表
+     
+###    2. set 命令使用说明[设置系统参数]
+目前主要支持设置 invocationContext以及zookeeper的zkHost.
+注意:通过set 指令设置的值， 在当前命令行生命周期有效]    
+     2.1  set                     查看设置的信息
+     2.2  set -timeout [value]    设置invocationContext 超时时间
+     2.3  set -callermid [value]  设置invocationContext Callermid
+     2.4  set -calleeip [value]   设置invocationContext calleeip
+     2.5  set -calleeport [value] 设置invocationContext calleeport
+     2.6  set -callerip [value]   设置invocationContext callerip
+     2.7  set -zkhost [value]     设置 zkhost
+     2.8  set -callerfrom [value] 设置invocationContext callerfrom
+     
+###    3. unset 命令使用说明[撤销 set 指令的赋值]  
+     3.2  unset -timeout [value]    设置invocationContext 超时时间
+     3.3  unset -callermid [value]  设置invocationContext Callermid
+     3.4  unset -calleeip [value]   设置invocationContext calleeip
+     3.5  unset -calleeport [value] 设置invocationContext calleeport
+     3.6  unset -callerip [value]   设置invocationContext callerip
+     3.7  unset -zkhost [value]     设置 zkhost
+     3.8  unset -callerfrom [value] 设置invocationContext callerfrom
+     
+###    4. metadata 命令使用说明[获取服务接口的元数据]  
+      4.1 metadata -s [serviceName] -v [version]                     获取服务接口的元数据信息(结果直接打印在控制台)
+      4.2 metadata -s [serviceName] -v [version] -f [path+fileName]  获取服务接口元数据信息并保存到指定路径
+      
+###    5. json 命令使用说明[获取服务调用的json格式样例]  
+      5.1 json -s [serviceName] -v [version] -m [method]                    获取服务调用的json格式样例在控制台打印;eg:  json -s com.today.api.order.service.OrderService -m queryOrderList -v 1.0.0
+      5.2 json -s [serviceName] -v [version] -m [method] -f [path+filename] 获取服务调用的json格式样例,保存到指定文件
+      
+###    6. service 命令使用说明[获取当前运行时实例的服务列表]  
+      6.1 service -list    获取当前运行时实例的服务列表;eg: service -list
+      6.2 service -runtime 获取服务实例列表 控制台显示
+          6.2.1 service -runtime -o /tmp/run_time.json   获取服务实例列表 输出到文件
+      6.3 service -route 获取服务实例路由配置 控制台显示
+          6.3.1 service -route -o /tmp/route.json   获取服务实例路由配置 输出到文件
+          6.3.1 service -route -f /tmp/route.json   从文件读取路由信息设置到某个service下
+          6.3.1 service -route -d "ip match ~127.0.0.1"   路由信息[ip match ~127.0.0.1]设置到某个service下
+      6.4 service -route 获取服务 config配置信息  控制台显示
+          6.4.1 service -config -o /tmp/config.json   获取服务config配置信息 输出到文件
+          6.4.1 service -config -f /tmp/config.json   从文件读取config配置信息设置到某个service下
+          6.4.1 service -config -d "timeout=1000ms;timeout=120"   config配置信息[timeout=1000ms;timeout=120]设置到某个service下
+     6.5 service -method 获取服务方法列表 控制台显示
+          6.5.1 service -runtime -o /tmp/service_method.json   获取服务方法列表 输出到文件       
+      
+###    7. method 命令使用说明[获取服务接口的方法列表]  
+      7.1 method -s [serviceName]    获取服务接口的方法;eg: method -s com.today.api.order.service.OrderService
+      
+###    8. request 命令使用说明[请求服务接口]  
+      8.1 request -s [serviceName] -v [version] -m [method] -f [path+fileName]   请求服务接口
+          -s serviceName   服务名
+          -v version       版本号
+          -m method        方法名
+          -f fileName      请求的json格式文件    
+      8.2 request -metadata [serviceName] -v [version] 请求服务接口的元数据;eg: request -metadata com.today.api.order.service.OrderService -v 1.0.0
+      8.3 request -metadata [serviceName] -v [version]  -f [path+fileName]请求服务接口的元数据,并保存到指定文件
 
-1、Command：mzkd  -设置某个zk节点的值
-```
-Usage:
-mzkd -h
-or
-mzkd path data
-
-Params:
-path -设置的节点路径
-data -设置的节点数据
-
-Execptions:
-runtime节点不允许修改
-
-example:mzkd /soa/config/service/com.isuwang.soa.service.AdminService timeout=10000:loadBalance=random
-```
-
-2、Command:getZkInfo  -获取某个zk节点的值
-
-	Usage:
-	getZkInfo  [-p path]
-
-	Options:
-	[-p path] -zookeeper节点路径
-
-	example:getZkInfo -p /soa/config/service/com.isuwang.soa.service.AdminService
-
-2、Command:runingInfo  -通过指定服务名，或服务名+版本号，获取对应的服务的容器ip和端口
-
-	Usage:
-	runingInfo [-n serviceName][-v version]
-
-	Options:
-	[-n serviceName] -服务名称
-	[-v version]  -服务版本号
-
-	example:runingInfo -n com.isuwang.soa.hello.service.HelloService -v 1.0.0
-
-3、Command:metadata  -通过服务名和版本号，获取元信息
-
-	Usage:
-	metadata [-n serviceName][-v version]
-
-	Options:
-	[-n serviceName] -服务名称
-	[-v version]  -服务版本号
-
-	example:metadata -n com.isuwang.soa.hello.service.HelloService -v 1.0.0
-
-4、Command:request  -通过json文件，请求对应服务，并打印结果
-
-	Usage:
-	request [-f fileName][-i ip][-p port]
-
-	Options:
-	[-f fileName]  请求的json文件
-	[-i ip]  请求的服务ip
-	[-p port]  请求的服务端口
-	
-	example:request -f request.json -i 192.168.0.1 -p 9092
-
-5、Command:jsonExample -通过服务名/版本号/方法名，获取请求json的示例
-
-	Usage:
-	jsonExample [-n serviceName][-v version][-m methodName]
-
-	Options:
-	[-n serviceName]   请求的服务名
-	[-v version]   版本号
-	[-m methodName] 方法名称
-	
-	example:jsonExample -n com.isuwang.soa.hello.service.HelloService -v 1.0.0 -m sayHello
-
-6、Command:getAllServices  -获取指定的zookeeper上所有运行的服务列表
-
-	Usage:
-	getAllServices
-
-7、Command:genCode  -生成代码
-
-	Usage:
-	genCode [-lang language][-in inputDirectory][-out outputDirectory]
-
-	Options:
-	[-lang language] 生成代码语言，可选为scala、java
-	[-in inputDirectory]  thrift文件目录
-	[-out outputDirectory] 生成代码文件保存目录
-
-	example:genCode -lang java -in D:\resources\thrift -out D:\code
-
-8、Command:startup  -启动服务
-9、Command:shutdown  -停止服务
-		
-
+###    9. help 命令使用说明[通过  help cmd 可以查看命令使用指南]  
+      9.1 help     查看所有指令的用法
+      9.1 help cmd 查看某个指令的详细用法
