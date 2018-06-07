@@ -1,5 +1,71 @@
+# 负载均衡算法
+
+## 带权重的随机算法(Random)
+    
+   该算法首先遍历所有实例，在遍历的过程中，判断所有实例的权重是否相同并计算总权重。如果所有实例的权重相同则随机
+选取一个实例（与权重无关），如果权重不相同，则以总权重为上限，随机产生一个offset，然后遍历实例一次减去当前实例的
+权重，当offset<0时，则选到目标实例。
+    如此权重越高的实例，被选中的可能性越高。
+
+````
+if (totalWeight > 0 && !sameWeight) {
+
+	int offset = random.nextInt(totalWeight);
+	for (int i = 0; i < length; i++){
+		offset -= instances.get(i).weight;
+		if (offset < 0){
+			return instances.get(i);
+		}
+	}
+}else {
+	return instances.get(random.nextInt(length));
+}
+````
+## 最小连接数算法（LeastActive）
+
+    该算法遍历所有实例，选取在途连接数最小的实例。该算法没有涉及实例的权重。
+
+## 带权重的轮询算法（RoundRobin）
+  
+该算法首先遍历所有的实例，判断权重是否相同，如果相同则使用无权重的轮询。如果不相同，则要计算所有实例的权重的
+最大公约数。然后轮询时，使用lastIndex和currentWeight记录上次轮询的状态，每次轮询时使用currentWeight减去权重
+最大公约数，只有当当前实例的权重大于currentWeight时才选择该实例。例如有3个实例权重比为1:10:1，会选择第二个实例
+9次，在一次轮询3个实例。
+
+````
+            //实例权重相同
+            if (minweight == maxWeight){
+                return  instances.get((++lastIndex) % length);
+            }
+            //计算权重最大公约数
+            int gcdWeight = gcdWeight(weights,weights.length);
+
+            if(lastIndex > length){
+                lastIndex = length -1;
+            }
+            while (true){
+                lastIndex = (lastIndex+1) % length;
+                if (lastIndex == 0){
+                    currentWeight = currentWeight - gcdWeight;
+                    if (currentWeight <= 0){
+                        currentWeight = maxWeight;
+                    }
+                }
+                if (weights[lastIndex] >= currentWeight){
+                    return  instances.get(lastIndex);
+                }
+            }
+````
+   
+
+
+## 一致性哈希算法（ConsistentHash）
+
+  该算法还未实现
+
 # 服务实例的数据结构
-`public class RuntimeInstance {
+````
+public class RuntimeInstance {
 
     public final String service;//服务名
     public final String version;//版本
@@ -8,15 +74,22 @@
     public final String temp_seqid; //临时节点序号
     public int weight;//服务实例权重
     private AtomicInteger activeCount = new AtomicInteger(0);//服务实例在某客户端的在途请求数
-}`
-# 负载均衡算法
-
-## 带权重的随机算法(Random)
-
-## 最小连接数算法（LeastActive）
-
-## 带权重的轮询算法（RoundRobin）
-
-## 一致性哈希算法（ConsistentHash）
+}
+````
+  在原有的服务实例中添加了权重这个属性。
 
 # 权重设置
+  ````
+    public RuntimeInstance(String service, String ip, int port, String version, String temp_seqid,String weightData) {
+        this.service = service;
+        this.version = version;
+        this.ip = ip;
+        this.port = port;
+        this.temp_seqid = temp_seqid;
+        this.weight = weightData == null?SoaSystemEnvProperties.SOA_INSTANCE_WEIGHT:Integer.parseInt(weightData);
+    }
+  ````
+  在服务实例的构造函数中添加了权重的设置，如果提供权重初始化则赋予相应的权重，为null则赋予默认权重值100.
+同时可以在ZK的服务实例下根据实际情况动态的改变该服务实例的权重值，从而改变负载均衡算法选择的服务实例。
+
+
