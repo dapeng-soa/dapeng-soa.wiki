@@ -2,24 +2,42 @@
 
 ## 带权重的随机算法(Random)
     
-   该算法首先遍历所有实例，在遍历的过程中，判断所有实例的权重是否相同并计算总权重。如果所有实例的权重相同则随机
-选取一个实例（与权重无关），如果权重不相同，则以总权重为上限，随机产生一个offset，然后遍历实例一次减去当前实例的
-权重，当offset<0时，则选到目标实例。
+   在服务实例的权重进行更改后或者删减和增加服务实例后，对所有实例进行遍历，在遍历的过程中，判断所有实例的权重是否相同并计算总权重。如果所有实例的权重相同则随机选取一个实例（与权重无关），如果权重不相同，则以总权重为上限，随机产生一个offset，然后遍历实例一次减去当前实例的权重，当offset<0时，则选到目标实例。
     如此权重越高的实例，被选中的可能性越高。
 
 ````
-if (totalWeight > 0 && !sameWeight) {
+    public static RuntimeInstance random(List<RuntimeInstance> instances) {
+        RuntimeInstance result = null;
 
-	int offset = random.nextInt(totalWeight);
-	for (int i = 0; i < length; i++){
-		offset -= instances.get(i).weight;
-		if (offset < 0){
-			return instances.get(i);
-		}
-	}
-}else {
-	return instances.get(random.nextInt(length));
-}
+        if(instances.size() > 0) {
+            int length = instances.size();
+            final Random random = new Random();
+            if (SoaSystemEnvProperties.SOA_CHANGE_WEIGHE) {//权重更改了，则重新计算totalWeight、isSame
+                totalWeight = 0;
+                for (int i = 0; i < length; i++) {
+                    int tempWeight = instances.get(i).weight;
+                    totalWeight += tempWeight;
+                    if (isSame && i > 0 && tempWeight != instances.get(i - 1).weight) {
+                        isSame = false;
+                    }
+                }
+                SoaSystemEnvProperties.SOA_CHANGE_WEIGHE = false;
+            }
+            if (totalWeight > 0 && !isSame) {//权重相同的情况下的处理方法
+                int offset = random.nextInt(totalWeight);
+                for (int i = 0; i < length; i++){
+                    offset -= instances.get(i).weight;
+                    if (offset < 0){
+                        return instances.get(i);
+                    }
+                }
+            }else {
+                return instances.get(random.nextInt(length));
+            }
+        }
+
+        return result;
+    }
 ````
 ## 最小连接数算法（LeastActive）
 
@@ -27,20 +45,39 @@ if (totalWeight > 0 && !sameWeight) {
 
 ## 带权重的轮询算法（RoundRobin）
   
-该算法首先遍历所有的实例，判断权重是否相同，如果相同则使用无权重的轮询。如果不相同，则要计算所有实例的权重的
-最大公约数。然后轮询时，使用lastIndex和currentWeight记录上次轮询的状态，每次轮询时使用currentWeight减去权重
-最大公约数，只有当当前实例的权重大于currentWeight时才选择该实例。例如有3个实例权重比为1:10:1，会选择第二个实例
+该算法同样是在服务实例的权重进行更改后或者删减和增加服务实例后遍历所有的实例，遍历过程判断权重是否相同，如果相同则使用无权重的轮询。如果不相同，则要计算所有实例的权重的最大公约数。然后轮询时，使用lastIndex和currentWeight记录上次轮询的状态，每次轮询时使用currentWeight减去权重最大公约数，只有当当前实例的权重大于currentWeight时才选择该实例。例如有3个实例权重比为1:10:1，会选择第二个实例
 9次，在一次轮询3个实例。
 
 ````
+ public static RuntimeInstance roundRobin(List<RuntimeInstance> instances) {
+
+        RuntimeInstance result = null;
+
+        if (instances.size() >0){
+            int length = instances.size();
+            if (SoaSystemEnvProperties.SOA_CHANGE_WEIGHE) {//权重更改了，则重新计算totalWeight、isSame
+                weights = new int[length];
+                maxWeight = 0;
+                int minweight = Integer.MAX_VALUE;
+                for (int i = 0; i < length; i++) {
+                    int tempWeight = instances.get(i).weight;
+                    maxWeight = Math.max(maxWeight, tempWeight);
+                    minweight = Math.min(minweight, tempWeight);
+                    weights[i] = tempWeight;
+                }
+                isSame = (minweight == maxWeight);
+                //计算权重最大公约数
+                gcdWeight = gcdWeight(weights,weights.length);
+                SoaSystemEnvProperties.SOA_CHANGE_WEIGHE = false;
+            }
+
             //实例权重相同
-            if (minweight == maxWeight){
+            if (isSame){
                 return  instances.get((++lastIndex) % length);
             }
-            //计算权重最大公约数
-            int gcdWeight = gcdWeight(weights,weights.length);
 
-            if(lastIndex > length){
+
+            if(lastIndex >= length){
                 lastIndex = length -1;
             }
             while (true){
@@ -55,6 +92,9 @@ if (totalWeight > 0 && !sameWeight) {
                     return  instances.get(lastIndex);
                 }
             }
+        }
+        return result;
+    }
 ````
    
 
@@ -90,6 +130,6 @@ public class RuntimeInstance {
     }
   ````
   在服务实例的构造函数中添加了权重的设置，如果提供权重初始化则赋予相应的权重，为null则赋予默认权重值100.
-同时可以在ZK的服务实例下根据实际情况动态的改变该服务实例的权重值，从而改变负载均衡算法选择的服务实例。
+同时可以在ZK的服务实例下输入"weight = xxx"，根据实际情况动态的改变该服务实例的权重值，从而改变负载均衡算法选择的服务实例。
 
 
