@@ -118,9 +118,9 @@ public class RuntimeInstance {
 }
 
 public class Weight {
-    public String ip;
-    public int port;
-    public int weight;
+    public String ip; //需要配置权重的IP地址
+    public int port;  //对某个端口的具体事例配置权重，如果没有配置，则对上述IP地址下的所有实例配置权重
+    public int weight; //配置的权重值
 }
 ````
   在原有的服务实例中添加了权重这个属性。并添加了Weight类用来保存配置的权重信息。
@@ -133,9 +133,10 @@ public class Weight {
         this.ip = ip;
         this.port = port;
         this.temp_seqid = temp_seqid;
-        this.weight = SoaSystemEnvProperties.SOA_INSTANCE_WEIGHT;
+        this.weight = SoaSystemEnvProperties.SOA_INSTANCE_WEIGHT; //在服务初始化时，配置默认值100
     }
   ````
+![1111](C:\Users\Administrator\Desktop\1528810916(1).jpg)
   在服务实例的构造函数中添加了权重的设置，如果提供权重初始化则赋予相应的权重，为null则赋予默认权重值100.
 同时可以在ZK的服务实例下输入"weight = xxx"，根据实际情况动态的改变该服务实例的权重值，从而改变负载均衡算法选择的服务实例。
 
