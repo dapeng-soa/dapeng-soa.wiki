@@ -14,13 +14,14 @@
             final Random random = new Random();
             if (SoaSystemEnvProperties.SOA_CHANGE_WEIGHE) {//权重更改了，则重新计算totalWeight、isSame
                 totalWeight = 0;
+                int minweight = Integer.MAX_VALUE;
                 for (int i = 0; i < length; i++) {
                     int tempWeight = instances.get(i).weight;
                     totalWeight += tempWeight;
-                    if (isSame && i > 0 && tempWeight != instances.get(i - 1).weight) {
-                        isSame = false;
-                    }
+                    maxWeight = Math.max(maxWeight, tempWeight);
+                    minweight = Math.min(minweight, tempWeight);
                 }
+                isSame = (minweight == maxWeight);
                 SoaSystemEnvProperties.SOA_CHANGE_WEIGHE = false;
             }
             if (totalWeight > 0 && !isSame) {//权重相同的情况下的处理方法
@@ -115,18 +116,24 @@ public class RuntimeInstance {
     public int weight;//服务实例权重
     private AtomicInteger activeCount = new AtomicInteger(0);//服务实例在某客户端的在途请求数
 }
+
+public class Weight {
+    public String ip;
+    public int port;
+    public int weight;
+}
 ````
-  在原有的服务实例中添加了权重这个属性。
+  在原有的服务实例中添加了权重这个属性。并添加了Weight类用来保存配置的权重信息。
 
 # 权重设置
   ````
-    public RuntimeInstance(String service, String ip, int port, String version, String temp_seqid,String weightData) {
+    public RuntimeInstance(String service, String ip, int port, String version, String temp_seqid) {
         this.service = service;
         this.version = version;
         this.ip = ip;
         this.port = port;
         this.temp_seqid = temp_seqid;
-        this.weight = weightData == null?SoaSystemEnvProperties.SOA_INSTANCE_WEIGHT:Integer.parseInt(weightData);
+        this.weight = SoaSystemEnvProperties.SOA_INSTANCE_WEIGHT;
     }
   ````
   在服务实例的构造函数中添加了权重的设置，如果提供权重初始化则赋予相应的权重，为null则赋予默认权重值100.
