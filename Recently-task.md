@@ -1,23 +1,27 @@
+## FullGC预警
+通过监控年老代的大小, 赶在jvm垃圾收集器做full gc前下线服务节点(但需确保服务集群内起码还有1个以上的可用节点), 
+然后主动发起一次full gc操作. 操作完毕后重新上线服务节点.
+
 ## 服务依赖分析
 - [ ] 通过jar包分析
-- [ ] 自动下载jar包
+- [X] 自动下载jar包
 - [ ] 跟文档站点结合
 
 ## 服务日志跟踪
-- [ ] lastInvocationInfo
-- [ ] 服务调用时间统计
-- [ ] TransactionContext接口跟实现分离
-- [ ] MDC机制
-- [ ] 通过filter来记录日志
-- [ ] fluent Bit, fluentTd
+- [X] lastInvocationInfo
+- [X] 服务调用时间统计
+- [X] TransactionContext接口跟实现分离
+- [X] MDC机制
+- [X] 通过filter来记录日志
+- [X] fluent Bit, fluentTd
 - [ ] sessionTid采用Long类型
 
 ## 命令行工具
-- [ ] 方法命名(包括大小写)
-- [ ] 参数设计
-- [ ] tab动态补全
+- [X] 方法命名(包括大小写)
+- [X] 参数设计
+- [X] tab动态补全
 
 ## 生产部署
-- [ ] 容器优雅关闭
+- [X] 容器优雅关闭
 - [ ] 服务免镜像部署
 - [ ] 验证异步getMetaData方法不会堆内存溢出
