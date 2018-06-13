@@ -116,14 +116,17 @@ public class RuntimeInstance {
     public int weight;//服务实例权重
     private AtomicInteger activeCount = new AtomicInteger(0);//服务实例在某客户端的在途请求数
 }
-
+````
+  在原有的服务实例中添加了权重这个属性
+# 权重配置数据结构
+````
 public class Weight {
     public String ip; //需要配置权重的IP地址
     public int port;  //对某个端口的具体事例配置权重，如果没有配置，则对上述IP地址下的所有实例配置权重
     public int weight; //配置的权重值
 }
 ````
-  在原有的服务实例中添加了权重这个属性。并添加了Weight类用来保存配置的权重信息。
+添加了Weight类用来保存配置的权重信息。
 
 # 权重设置
   ````
