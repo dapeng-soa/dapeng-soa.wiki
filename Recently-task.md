@@ -4,6 +4,7 @@
 `通过监控年老代的大小, 赶在jvm垃圾收集器做full gc前下线服务节点(但需确保服务集群内起码还有1个以上的可用节点), 
 然后主动发起一次full gc操作. 操作完毕后重新上线服务节点.`
 
+[GcRadar方案](https://github.com/dapeng-soa/dapeng-soa/wiki/GcRadar)
 相关参考见:[GC notification](https://stackoverflow.com/questions/2057792/garbage-collection-notification) 
 
 ## 服务依赖分析
