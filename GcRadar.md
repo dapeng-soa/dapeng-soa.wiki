@@ -19,9 +19,10 @@ Dapeng容器状态变换如下图:
 
 ## 修改点
 ### 1 添加请求计数器
-在`ServerCounterContainer`中添加一个请求计数器
-> AtomicInteger reqCounter = new AtomicInteger(0)
-在`SoaLinkStateHandler`的read/write以及`SoaServerHandler`的exceptionCaught方法中增加/扣减计数.
+>在`ServerCounterContainer`中添加一个请求计数器
+`AtomicInteger reqCounter = new AtomicInteger(0)`
+
+>在`SoaLinkStateHandler`的read/write以及`SoaServerHandler`的exceptionCaught方法中增加/扣减计数.
 ### 2 容器启动时注册GcNotification Listener
 ```
         List<GarbageCollectorMXBean> gcbeans = java.lang.management.ManagementFactory.getGarbageCollectorMXBeans();
