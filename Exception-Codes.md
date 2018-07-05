@@ -37,4 +37,4 @@
 ||Err-Core-506 ServerReqTimeout|服务端请求超时|服务端在处理请求之前,该请求已经超时.|	
 ||Err-Core-510 ReqBufferOverFlow|请求过大|请求内容超出系统限制,默认5M, 如有必要, 可通过`soa.max.read.buffer.size/soa_max_read_buffer_size`重新定义.|
 ||Err-Core-511 ReqFieldNull|请求对象字段不允许为空|服务端在收到请求之后参数校验不通过,客户端/服务两者之间的api版本不一致且不兼容.建议使用dapeng兼容性校验工具做校验|
-||Err-Core-512 RespFieldNull|响应对象字段不允许为空	服务端在发送响应之前, 参数校验不通过.	服务端业务代码bug,需要修复.一般为服务端构造返回对象的时候没有设置必填字段|
+||Err-Core-512 RespFieldNull|响应对象字段不允许为空|服务端在发送响应之前, 参数校验不通过.服务端业务代码bug,需要修复.一般为服务端构造返回对象的时候没有设置必填字段|
