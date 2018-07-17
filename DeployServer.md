@@ -66,6 +66,7 @@ COMMENT = '环境集信息表';
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `deploy_server`.`t_host` (
   `id` INT NOT NULL AUTO_INCREMENT,
+  `set_id` INT NOT NULL COMMENT '对应的环境集id',
   `name` VARCHAR(45) NOT NULL COMMENT '节点(宿主机)名称, 例如app-5',
   `remark` VARCHAR(255) NULL,
   `ip` INT NOT NULL COMMENT '该节点IP信息',
@@ -121,6 +122,8 @@ COMMENT = 'host-env中间表,优先级:service>host>set, 不建议配host的环�
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `deploy_server`.`t_service` (
   `id` INT NOT NULL AUTO_INCREMENT,
+  `set_id` INT NOT NULL,
+  `host_id` INT NOT NULL,
   `name` VARCHAR(45) NOT NULL COMMENT '服务名称',
   `image` VARCHAR(128) NOT NULL COMMENT '镜像',
   `remark` VARCHAR(255) NULL,
