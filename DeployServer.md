@@ -45,15 +45,12 @@
 ## 5.数据模型
 ![DataModel](https://github.com/dapeng-soa/documents/blob/master/images/deployServer/data-model.png?raw=true)
 ```
-CREATE SCHEMA IF NOT EXISTS `deploy_server` DEFAULT CHARACTER SET utf8 ;
-USE `deploy_server` ;
-
--- -----------------------------------------------------
--- Table `deploy_server`.`t_set`
--- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `deploy_server`.`t_set` (
+CREATE TABLE IF NOT EXISTS `config_server_db`.`t_set` (
   `id` INT NOT NULL AUTO_INCREMENT,
-  `name` VARCHAR(45) NULL COMMENT '环境集名称, 例如sandbox1, demo, onlineDemo, ',
+  `name` VARCHAR(45) NOT NULL COMMENT '环境集名称, 例如sandbox1, demo, onlineDemo, ',
+  `env` VARCHAR(8192) NULL COMMENT '环境变量',
+  `created_at` DATETIME NOT NULL,
+  `updated_at` TIMESTAMP(0) NOT NULL DEFAULT 'CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP(0)',
   `remark` VARCHAR(255) NULL,
   PRIMARY KEY (`id`))
 ENGINE = InnoDB
@@ -62,14 +59,19 @@ COMMENT = '环境集信息表';
 
 
 -- -----------------------------------------------------
--- Table `deploy_server`.`t_host`
+-- Table `config_server_db`.`t_host`
 -- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `deploy_server`.`t_host` (
+CREATE TABLE IF NOT EXISTS `config_server_db`.`t_host` (
   `id` INT NOT NULL AUTO_INCREMENT,
-  `set_id` INT NOT NULL COMMENT '对应的环境集id',
   `name` VARCHAR(45) NOT NULL COMMENT '节点(宿主机)名称, 例如app-5',
-  `remark` VARCHAR(255) NULL,
+  `set_id` INT NOT NULL,
   `ip` INT NOT NULL COMMENT '该节点IP信息',
+  `labels` VARCHAR(45) NULL COMMENT '逗号分隔的标签,用于分类',
+  `extra` SMALLINT(2) NOT NULL DEFAULT 0 COMMENT '是否外部机器. 内部机器用于部署, 外部机器用于配置extra_host',
+  `env` VARCHAR(4096) NULL COMMENT '尽量不要再host上配置, 以免扩容时麻烦',
+  `created_at` DATETIME NOT NULL,
+  `updated_at` TIMESTAMP(0) NULL DEFAULT 'CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP(0)',
+  `remark` VARCHAR(255) NULL,
   PRIMARY KEY (`id`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
@@ -77,79 +79,31 @@ COMMENT = '节点信息表';
 
 
 -- -----------------------------------------------------
--- Table `deploy_server`.`t_environment`
+-- Table `config_server_db`.`t_service`
 -- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `deploy_server`.`t_environment` (
+CREATE TABLE IF NOT EXISTS `config_server_db`.`t_service` (
   `id` INT NOT NULL AUTO_INCREMENT,
-  `key` VARCHAR(45) NOT NULL,
-  `value` VARCHAR(255) NOT NULL,
-  `flag` SMALLINT(2) NOT NULL COMMENT '变量类型,1:普通(common);2:卷(volume);3:ip(extHost);4:端口(port);5:label(label);6:other(other)',
-  `remark` VARCHAR(255) NULL,
-  PRIMARY KEY (`id`))
-ENGINE = InnoDB
-DEFAULT CHARACTER SET = utf8mb4
-COMMENT = '环境变量信息表';
-
-
--- -----------------------------------------------------
--- Table `deploy_server`.`t_set_env`
--- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `mydb`.`t_set_env` (
-  `id` INT NOT NULL AUTO_INCREMENT,
-  `set_id` INT NOT NULL,
-  `env_id` INT NULL,
-  PRIMARY KEY (`id`))
-ENGINE = InnoDB
-DEFAULT CHARACTER SET = utf8mb4
-COMMENT = 'set-env中间表,优先级:service>host>set,  建议只配set的环境变量';
-
-
--- -----------------------------------------------------
--- Table `deploy_server`.`t_host_env`
--- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `deploy_server`.`t_host_env` (
-  `id` INT NOT NULL AUTO_INCREMENT,
-  `host_id` INT NOT NULL,
-  `env_id` INT NULL,
-  PRIMARY KEY (`id`))
-ENGINE = InnoDB
-DEFAULT CHARACTER SET = utf8mb4
-COMMENT = 'host-env中间表,优先级:service>host>set, 不建议配host的环境变量';
-
-
--- -----------------------------------------------------
--- Table `deploy_server`.`t_service`
--- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `deploy_server`.`t_service` (
-  `id` INT NOT NULL AUTO_INCREMENT,
-  `set_id` INT NOT NULL,
-  `host_id` INT NOT NULL,
   `name` VARCHAR(45) NOT NULL COMMENT '服务名称',
   `image` VARCHAR(128) NOT NULL COMMENT '镜像',
+  `labels` VARCHAR(255) NULL COMMENT '逗号分隔的标签,用于分类',
+  `env` VARCHAR(4096) NULL,
+  `volumes` VARCHAR(1024) NULL,
+  `ports` VARCHAR(1024) NULL,
+  `compose_labels` VARCHAR(4096) NULL COMMENT 'labels node of source-compose',
+  `docker_extras` VARCHAR(1024) NULL COMMENT '例如restart, cmd等',
+  `created_at` DATETIME NOT NULL,
+  `updated_at` TIMESTAMP(0) NOT NULL DEFAULT 'CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP(0)',
   `remark` VARCHAR(255) NULL,
   PRIMARY KEY (`id`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
-COMMENT = '服务信息表';
+COMMENT = '服务信息表\nenv优先级: service<set<host<deploy_unit';
 
 
 -- -----------------------------------------------------
--- Table `deploy_server`.`t_service_env`
+-- Table `config_server_db`.`t_deploy_unit`
 -- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `deploy_server`.`t_service_env` (
-  `id` INT NOT NULL AUTO_INCREMENT,
-  `service_id` INT NOT NULL,
-  `env_id` INT NULL,
-  PRIMARY KEY (`id`))
-ENGINE = InnoDB
-DEFAULT CHARACTER SET = utf8mb4
-COMMENT = 'service-env中间表, 优先级:service>host>set, 不建议配service的环境变量';
-
-
--- -----------------------------------------------------
--- Table `deploy_server`.`t_deploy_unit`
--- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `deploy_server`.`t_deploy_unit` (
+CREATE TABLE IF NOT EXISTS `config_server_db`.`t_deploy_unit` (
   `id` INT NOT NULL AUTO_INCREMENT,
   `set_id` INT NOT NULL,
   `host_id` INT NOT NULL,
@@ -158,6 +112,10 @@ CREATE TABLE IF NOT EXISTS `deploy_server`.`t_deploy_unit` (
   `image_tag` VARCHAR(45) NULL COMMENT '镜像tag',
   `created_at` DATETIME NOT NULL,
   `updated_at` TIMESTAMP(0) NULL DEFAULT 'CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP(0)',
+  `env` VARCHAR(1024) NULL,
+  `ports` VARCHAR(45) NULL,
+  `volumes` VARCHAR(45) NULL,
+  `docker_extras` VARCHAR(1024) NULL,
   PRIMARY KEY (`id`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
@@ -165,18 +123,35 @@ COMMENT = '部署单元';
 
 
 -- -----------------------------------------------------
--- Table `deploy_server`.`t_deploy_journal`
+-- Table `config_server_db`.`t_operation_journal`
 -- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `deploy_server`.`t_deploy_journal` (
+CREATE TABLE IF NOT EXISTS `config_server_db`.`t_operation_journal` (
   `id` INT NOT NULL AUTO_INCREMENT,
   `set_id` INT NOT NULL,
   `host_id` INT NOT NULL,
   `service_id` INT NULL,
   `git_tag` VARCHAR(45) NOT NULL COMMENT '部署的tag号',
   `image_tag` VARCHAR(45) NULL COMMENT '镜像tag',
+  `yml` TEXT NULL,
+  `diff` VARCHAR(4096) NULL COMMENT 'yml diff',
+  `op_flag` SMALLINT(2) NOT NULL COMMENT '操作列表,1:升级(update);2:重启(restart);3:停止(stop);4:降级(rollback)',
   `created_at` DATETIME NOT NULL,
+  `created_by` VARCHAR(45) NOT NULL COMMENT '操作人',
   PRIMARY KEY (`id`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COMMENT = '部署流水表';
+
+
+-- -----------------------------------------------------
+-- Table `config_server_db`.`t_deploy_unit_status`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `config_server_db`.`t_deploy_unit_status` (
+  `id` INT NOT NULL,
+  `current_timestamp` VARCHAR(45) NULL,
+  `current_yml` VARCHAR(45) NULL,
+  `expired` VARCHAR(45) NULL,
+  PRIMARY KEY (`id`))
+ENGINE = InnoDB
+DEFAULT CHARACTER SET = utf8mb4;
 ```
