@@ -30,3 +30,10 @@
 - [X] 容器优雅关闭
 - [ ] 服务免镜像部署
 - [ ] 验证异步getMetaData方法不会堆内存溢出
+
+## others
+- [ ] 跨线程的threadLocal传递(https://github.com/alibaba/transmittable-thread-local)
+- [ ] 压测, nginx+apiGateWay+HelloService, 
+- [ ] service mesh, 搞清楚service mesh的概念, dapeng的service mesh方案:(https://mp.weixin.qq.com/s/VOYPWc2GFDQn0OfqI6PGBg) (https://mp.weixin.qq.com/s/JvyseN36yg06A298SjLJ5w, 另外还可以参考dubbo的service mesh参考实现)
+- [ ] jvm-sandbox研究(https://github.com/alibaba/jvm-sandbox)
+- [ ] apm(skywalking)对性能的影响
