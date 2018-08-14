@@ -4,7 +4,14 @@
 
 ```
 [rule1]
-match_app = com.foo.service1
+match_app = getSkuDetails # 针对具体方法限流
+rule_type = callerIp # 对每个请求端IP
+min_interval = 60,600  # 每分钟请求数不多余600
+mid_interval = 3600,10000 # 每小时请求数不超过1万
+max_interval = 86400,80000 # 每天请求书不超过8万
+
+[rule2]
+match_app = * # 针对服务限流
 rule_type = callerIp # 对每个请求端IP
 min_interval = 60,600  # 每分钟请求数不多余600
 mid_interval = 3600,10000 # 每小时请求数不超过1万
@@ -12,7 +19,8 @@ max_interval = 86400,80000 # 每天请求书不超过8万
 ```
 上述的配置信息将保存在ZK中，存放在服务的路径之下，文件名命名为 flow-control.cfg。
 
-* app 设定了每个 app 对应的三个统计周期：min, mid, max。单位为秒。 必须满足 max = N * min, mid = M * min
+* app 可以设定服务级别(*)或者具体的方法级别(methodName). 设定了每个 app 对应的三个统计周期：min, mid, max。单位为秒。 必须满足 max = N * min, mid = M * min
+>优先匹配方法级别的规则, 且跟服务级别不叠加 
 * rule_type 是限流的key类型，目前支持：
   * all  对这个服务限流
   * callerIp  按callerIp限流。
