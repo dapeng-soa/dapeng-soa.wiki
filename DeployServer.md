@@ -156,7 +156,8 @@ ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4;
 ```
 ## 版本规划
-### V1.0
+[dapeng-config-server](https://github.com/dapeng-soa/dapeng-config-server)
+### V1.0 【8月】
 - 服务管理
    - 服务信息(服务名，服务镜像，ENV，VOLUMES，PORTS，composeLabels，dockerExtras)
    - 针对服务基本信息增删改查
@@ -188,13 +189,15 @@ DEFAULT CHARACTER SET = utf8mb4;
 - 部署记录
    - 记录平台管理员每一次操作(升级、停止、重启)
    - 升级操作可以查看发布的yaml文件内容，并提供回滚功能
-### V2.0
+### V2.0 【9月】
 - 升级后可查看容器实时启动日志(docker logs xxx)
 - 提供配置复制功能，可一键复制已有的环境集，部署单元数据，减少书写
 - 提供配置导入导出功能
 - agent状态列表，可查看agent的运行状态
-- 不共享控制台
+- 不共享用户控制台
 - 查看运行容器ENV
-- 权限划分
-### V3.0
+- 功能权限划分
+- agent-server通讯鉴权
+### V3.0 【十月】
 - 可进入容器进行操作
+- 服务状态告警
