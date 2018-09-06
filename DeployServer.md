@@ -203,3 +203,4 @@ DEFAULT CHARACTER SET = utf8mb4;
 - 查看运行容器ENV
 - 可进入容器进行操作
 - ssh终端支持(xterm.js)
+- 界面重构
