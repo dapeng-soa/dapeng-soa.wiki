@@ -192,12 +192,14 @@ DEFAULT CHARACTER SET = utf8mb4;
 ### V2.0 【9月】
 - 升级后可查看容器实时启动日志(docker logs xxx)
 - 提供配置复制功能，可一键复制已有的环境集，部署单元数据，减少书写
-- 提供配置导入导出功能
+- 提供配置导入导出
+- 服务数据导出导入
 - agent状态列表，可查看agent的运行状态
-- 不共享用户控制台
-- 查看运行容器ENV
+- 不共享用户terminal
+- ansi color code terminal
 - 功能权限划分
 - agent-server通讯鉴权
-### V3.0 【十月】
+### V3.0 【10月】
+- 查看运行容器ENV
 - 可进入容器进行操作
-- 服务状态告警
+- ssh终端支持(xterm.js)
