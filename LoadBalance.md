@@ -152,6 +152,7 @@ public class Weight {
 
 ````
    timeout/800ms,register:4001ms,modifySupplier:200ms
+   processTime/3000ms,register:4001ms,modifySupplier:200ms
    loadBalance/random,createSupplier:random,modifySupplier:roundRobin
    weight/192.168.4.107/9095/700
    weight/192.168.4.107/500
