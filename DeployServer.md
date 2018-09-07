@@ -201,6 +201,7 @@ DEFAULT CHARACTER SET = utf8mb4;
 - agent-server通讯鉴权
 ### V3.0 【10月】
 - 查看运行容器ENV
+- ci支持
 - 可进入容器进行操作
 - ssh终端支持(xterm.js)
 - 界面重构(包括文本到表单框的改造)
