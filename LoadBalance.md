@@ -161,10 +161,11 @@ public class Weight {
   每一行对一个功能进行配置；
   按"/"分割服务级别和方法级别的配置:包含"/"表示服务级别，不包含则表示方法级别
   该配置表示
-  对xxx.service服务设置超时=800ms，该服务中的register和modifySupplier两个方法设置不同的超时时间；
-  对xxx.service服务设置负载均衡算法为随机算法，该服务中的createSupplier和modifySupplier两个方法设置不同的算法；
-  对该服务下的192.168.4.107:9095服务实例设置权重=700；
-  对该服务下IP为192.168.4.107的服务实例设置权重为500;
+  timeout:对xxx.service服务设置超时=800ms，该服务中的register和modifySupplier两个方法设置不同的超时时间；
+  processTime:对xxx.service服务设置慢服务时间阈值，该服务中的register和modifySupplier两个方法设置不同的慢服务时间阈值；
+  loadBalance:对xxx.service服务设置负载均衡算法为随机算法，该服务中的createSupplier和modifySupplier两个方法设置不同的算法；
+  weight:对该服务下的192.168.4.107:9095服务实例设置权重=700；
+  weight:对该服务下IP为192.168.4.107的服务实例设置权重为500;
 
   当出现如上设置情况时：指定设置的特定实例192.168.4.107:9095与指定设定的IP：192.168.4.107相同时，则以配置weight/192.168.4.107/9095/700为准。
 
