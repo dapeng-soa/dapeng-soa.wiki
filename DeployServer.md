@@ -199,6 +199,9 @@ DEFAULT CHARACTER SET = utf8mb4;
 - ansi color code terminal
 - 功能权限划分
 - agent-server通讯鉴权
+- 部署视图，加一个：待更新服务视图。
+- 增加审计功能，对每个修改，新增操作记录日志。
+- 集成sso
 ### V3.0 【10月】
 - 查看运行容器ENV
 - ci支持
