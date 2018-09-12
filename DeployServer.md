@@ -198,7 +198,7 @@ DEFAULT CHARACTER SET = utf8mb4;
 - [ ] 服务数据导出导入
 - [ ] agent状态列表，可查看agent的运行状态
 - [ ] 不共享用户terminal
-- [ ] ansi color code terminal
+- [x] ansi color code terminal
 - [ ] agent-server通讯鉴权
 - [ ] 部署视图，加一个：待更新服务视图。
 - [ ] 增加审计功能，对每个修改，新增操作记录日志。
