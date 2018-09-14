@@ -198,6 +198,7 @@ DEFAULT CHARACTER SET = utf8mb4;
 - [ ] 提供配置导入导出
 - [ ] 服务数据导出导入
 - [x] 部署单元批量修改tag号
+- [ ] 可在部署单元修改容器名
 - [ ] 敏感信息(mysql账号密码)加密
 - [ ] agent状态列表，可查看agent的运行状态
 - [ ] 不共享用户terminal
