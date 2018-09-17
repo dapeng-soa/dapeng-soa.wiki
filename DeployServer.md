@@ -214,3 +214,5 @@ DEFAULT CHARACTER SET = utf8mb4;
 - [ ] 界面重构
 - [ ] k-v型变量支持表单/文本录入
 - [ ] 集成sso,功能权限划分
+
+### CI构建功能
