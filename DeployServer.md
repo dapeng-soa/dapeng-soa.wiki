@@ -222,9 +222,9 @@ DEFAULT CHARACTER SET = utf8mb4;
 - [ ] 构建服务器管理
 - [ ] 一个构建任务，提供当前服务的依赖服务视图，可视化构建依赖树(可批量修改依赖服务分支)
 - [ ] 可自定义依赖的服务构建方式(format:  gitUrl@@serviceName;shellScript?)：
-    - [ ]默认不填写，按照源码文件决定构建方式(如:mvn,sbt,npm) 如***member.git@@member;
-    - [ ]指定构建脚本在project.build-depends后添加脚本 如***member.git@@member;sh build.sh
-    - [ ]指定构建指令：如***member.git@@member;sbt clean api/compile api/package
+    - 默认不填写，按照源码文件决定构建方式(如:mvn,sbt,npm) 如***member.git@@member;
+    - 指定构建脚本在project.build-depends后添加脚本 如***member.git@@member;sh build.sh
+    - 指定构建指令：如***member.git@@member;sbt clean api/compile api/package
 - [ ] 新增构建服务器一键生成所有服务的构建任务(默认master分支)
 - [ ] 服务构建视图
 - [ ] 代码diff审查
