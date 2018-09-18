@@ -228,3 +228,27 @@ DEFAULT CHARACTER SET = utf8mb4;
 - [ ] 新增构建服务器一键生成所有服务的构建任务(默认master分支)
 - [ ] 服务构建视图
 - [ ] 代码diff审查
+
+```
+服务构建事件格式
+1. purchase: source:  branch : purchaseBuildCmd
+2. stock:    source:  branch : stockBuildCmd 
+3. order:    source:  branch : orderBuildCmd
+
+
+agentClient: (purxx; stock; orderl)
+if (!dir exists) {
+  git clone source
+}
+cd serviceName
+git pull
+git checkout xxx
+purchaseCmd -> sbt api/compile
+
+stock is same with purchase
+
+cd order
+git pull
+git checkout xxx
+orderBuildCmd
+```
