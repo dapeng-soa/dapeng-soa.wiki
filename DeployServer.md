@@ -266,7 +266,6 @@ orderBuildCmd
 * fileName（容器内文件名）
 * fileExtName （容器外文件名）
 * fileContext （文件内容）
-* fileType文件类型 (D: Directory [目录]; F: File [文件])
 * fileTag（文件内容MD5(16位),描述了宿主机上的文件名）
 * remark (备注 )
 * 通过中间表与部署单元进行关联
@@ -284,9 +283,9 @@ orderBuildCmd
 2.展示文件列表基本信息  
 3.筛选维度，从未绑定的文件，环境集，服务，节点(可通过部署单元反查服务，环境，节点信息)
 
-文件名 | 宿主机文件名 | 预览内容 | fileTag | 文件类型(文件 /文件夹) | 备注 | 操作
+文件名 | 宿主机文件名 | 预览内容 | fileTag | 备注 | 操作
 ---|---|---|---|---|---|---
-/opt/fluent-bit/etc/fluent-bit.conf | fluent-bit.conf | 预览 | 5b1939ca338e310a | 文件 | fluent-bit配置 | 详情，修改，查看/关联部署单元
+/opt/fluent-bit/etc/fluent-bit.conf | fluent-bit.conf | 预览 | 5b1939ca338e310a| fluent-bit配置 | 详情，修改，查看/关联部署单元
 
 三.如何下发文件内容
 
