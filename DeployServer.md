@@ -200,7 +200,7 @@ DEFAULT CHARACTER SET = utf8mb4;
 - [x] 部署单元批量修改tag号
 - [ ] 可在部署单元修改容器名
 - [ ] 敏感信息(mysql账号密码)加密
-- [ ] agent状态列表，可查看agent的运行状态
+- [x] agent状态列表，可查看agent的运行状态
 - [ ] 不共享用户terminal
 - [ ] agent-server通讯鉴权
 - [ ] 部署视图，加一个：待更新服务视图。
