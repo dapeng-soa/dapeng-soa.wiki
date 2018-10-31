@@ -16,8 +16,8 @@ Scheduler Service support|-|`DONE`|
 [Rate limit](https://github.com/dapeng-soa/dapeng-soa/wiki/DapengFreqControl)|Based on MMAP|`DONE`|
 [Service router](https://github.com/dapeng-soa/dapeng-soa/wiki/Dapeng-Service-Route%EF%BC%88%E6%9C%8D%E5%8A%A1%E8%B7%AF%E7%94%B1%E6%96%B9%E6%A1%88%EF%BC%89)|Multidimensional router|`DONE`|
 [Invoke tracing](https://github.com/dapeng-soa/dapeng-soa/wiki/Logger-Enhance)|Service invoke tracing|`DONE`|
-[Increment development]()|Code changing will be available without restart jvm|`DONE`|
-[Dynamic logger level per request]()||`DONE`|
+[Increment development]()|Changing code will be Take effect without restarting|`DONE`|
+[Dynamic logger]()|Logger level could be different per request|`DONE`|
 [Slow service detection]()||`DONE`|
 [Mock server](https://github.com/dapeng-soa/dapeng-soa/wiki/Mock-Server)|mockServer|`DEVELOPING`|
 [Deploy on Demand](https://github.com/dapeng-soa/dapeng-soa/wiki/Deploy-on-Demand)|-|`TESTING`|
