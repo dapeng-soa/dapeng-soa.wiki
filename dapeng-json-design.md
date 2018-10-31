@@ -12,17 +12,17 @@
 - [x] 基础数据结构支持(包括number, bool, String, enum, struct, map, list, set)
 - [x] 嵌套list/set
 - [x] 复杂数据结构的list/set
-- [ ] null数据的处理
-- [ ] Date类型处理
-- [ ] Binary数据类型处理
-- [ ] Byte数据类型的处理
-- [ ] BitSet数据类型处理
+- [x] null数据的处理
+- [x] Date类型处理
+- [x] Byte数据类型的处理
+- [x] 支持Thrift的CompactProtocol
+- [x] ~~嵌套Map~~
+- [x] ~~复杂数据结构的Map~~
 
 ## 代办事项
-- [ ] 支持Thrift的CompactProtocol
-- [ ] 性能测试
-- [ ] ~~嵌套Map~~
-- [ ] ~~复杂数据结构的Map~~
+- [ ] BitSet数据类型处理
+- [ ] Binary数据类型处理
+
 
 ## 设计思路
 新的dapeng Json序列化框架,支持根据服务的请求响应元数据, 直接实现json String<-->ByteBuf的相互映射, 省去了通过三方Json解析包(例如Jackson,FastJson等)的传统模式下的中间环节:json String<-->java object<-->ByteBuf. 少了一道序列化反序列化操作, 没有中间商赚差价, 性能理论上当然是最优的.
@@ -49,10 +49,4 @@ public interface JsonCallback {
 }
 ```
 
-## 特殊数据类型的处理
-### Enum
-Json中支持以id或者name, 但最终传输的是id值.
-``` 
-如果是id,那么直接把id写入ByteBuf;
-如果是name,那么转成id再写入ByteBuf.
-```
+>详见 [dapeng-json 内部设计](https://mp.weixin.qq.com/s/VOYPWc2GFDQn0OfqI6PGBg)
