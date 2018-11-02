@@ -16,8 +16,8 @@
 - [x] Date类型处理
 - [x] Byte数据类型的处理
 - [x] 支持Thrift的CompactProtocol
-- [x] ~~嵌套Map~~
-- [x] ~~复杂数据结构的Map~~
+- [x] 嵌套Map
+- [x] 复杂数据结构的Map
 
 ## 代办事项
 - [ ] BitSet数据类型处理
