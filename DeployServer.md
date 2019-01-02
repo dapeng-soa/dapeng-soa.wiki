@@ -195,11 +195,11 @@ DEFAULT CHARACTER SET = utf8mb4;
 - [x] ansi color code terminal
 - [x] 服务启动配置文件入库，由数据库录入内容生成文件
 - [x] 改变现有的服务文件挂载形式，将数据库配置内容生成文件并更新文件(目标是节点上只需要一个agent程序包)
-- [ ] 提供配置导入导出
-- [ ] 服务数据导出导入
+- [x] 提供配置导入导出
+- [x] 服务数据导出导入
 - [x] 部署单元批量修改tag号
-- [ ] 可在部署单元修改容器名
-- [ ] 敏感信息(mysql账号密码)加密
+- [x] 可在部署单元修改容器名
+- [x] 敏感信息(mysql账号密码)加密
 - [x] agent状态列表，可查看agent的运行状态
 - [ ] 不共享用户terminal
 - [ ] agent-server通讯鉴权
@@ -216,17 +216,17 @@ DEFAULT CHARACTER SET = utf8mb4;
 - [ ] 集成sso,功能权限划分
 
 ### CI构建功能
-- [ ] 服务构建分支管理
-- [ ] 服务依赖管理
-- [ ] 服务构建任务管理
-- [ ] 构建服务器管理
-- [ ] 一个构建任务，提供当前服务的依赖服务视图，可视化构建依赖树(可批量修改依赖服务分支)
-- [ ] 可自定义依赖的服务构建方式(format:  gitUrl@@serviceName;shellScript?)：
+- [x] 服务构建分支管理
+- [x] 服务依赖管理
+- [x] 服务构建任务管理
+- [x] 构建服务器管理
+- [x] 一个构建任务，提供当前服务的依赖服务视图，可视化构建依赖树(可批量修改依赖服务分支)
+- [x] 可自定义依赖的服务构建方式(format:  gitUrl@@serviceName;shellScript?)：
     - 默认不填写，按照源码文件决定构建方式(如:mvn,sbt,npm) 如***member.git@@member;
     - 指定构建脚本在project.build-depends后添加脚本 如***member.git@@member;sh build.sh
     - 指定构建指令：如***member.git@@member;sbt clean api/compile api/package
-- [ ] 新增构建服务器一键生成所有服务的构建任务(默认master分支)
-- [ ] 服务构建视图
+- [x] 新增构建服务器一键生成所有服务的构建任务(默认master分支)
+- [x] 服务构建视图
 - [ ] 代码diff审查
 - [ ] 可查看指定区间git log
 - [ ] 提供构建后的操作脚本选项
