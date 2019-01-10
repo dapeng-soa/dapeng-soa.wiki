@@ -20,5 +20,5 @@ Increment development|Changing code will be Take effect without restarting。[Us
 [Dynamic logger]()|Logger level could be different per request|`DONE`|
 [Slow service detection]()||`DONE`|
 [Mock server](https://github.com/dapeng-soa/dapeng-soa/wiki/Mock-Server)|mockServer|`DONE`|
-|[TCC support](https://github.com/dapeng-soa/dapeng-soa/wiki/TCC-support)||Distribute transaction based on TCC|`DESIGNING`|
+|[TCC support](https://github.com/dapeng-soa/dapeng-soa/wiki/TCC-support)|Distribute transaction based on TCC|`DESIGNING`|
 [Deploy on Demand](https://github.com/dapeng-soa/dapeng-soa/wiki/Deploy-on-Demand)|-|`TESTING`|
