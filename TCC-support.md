@@ -271,6 +271,3 @@ TCC场景：
 
 ### 4.5. 客户端调用TCC服务a，服务a调用TCC服务b，服务b再调用TCC服务c
 ![image.png](https://upload-images.jianshu.io/upload_images/9449677-c21cae50d41872fb.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
-
-## 5. 异常流程处理
-在4.3的业务场景中， tccServiceA调用tccServiceB失败，
