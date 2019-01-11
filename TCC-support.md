@@ -123,14 +123,14 @@ COMMENT = '子事务的本地流' /* comment truncated */ /*水表。 当本地�
 #### 3.2.1、订单服务开启全局事务
 TI向事务管理服务请求开启全局事务，对应时序图的No.2。
 `tm.beginGTX(gtxId, params)`
-> txId可用sessionTid(long的形式)，params可直接用bytes
+> gtxId可用DapengUtil.genTid，但不能用当前服务会话的sessionTid，params可直接用bytes
 
 #### 3.2.2、事务管理器处理订单服务请求
 对应时序图的No.3/4/5
 
-事务管理器根据txId去决定调用方是事务发起者还是事务参与者。
+事务管理器根据gtxId去决定调用方是事务发起者还是事务参与者。
 这里，orderService是事务发起方， 那么:
-1、TM首先通过createTGX(txId)方法创建一个全局事务(插入一条全局事务记录到t_gtx表中,状态为新建)
+1、TM首先通过createGTX(gtxId)方法创建一个全局事务(插入一条全局事务记录到t_gtx表中,状态为新建)
 2、通过createStep(txId, params)方法创建一个子事务日志(插入一条子事务记录到t_gtx_step表中， 状态为新建)
 
 > 全局事务开启， 操作成功后返回stepId继续下一步，否则失败后直接返回调用方，由调用方决定是继续还是回滚(在这个案例中， 这里的调用方是client)。
@@ -296,3 +296,7 @@ TCC场景：
 
 ### 4.5. 客户端调用TCC服务a，服务a调用TCC服务b，服务b再调用TCC服务c
 ![image.png](https://upload-images.jianshu.io/upload_images/9449677-c21cae50d41872fb.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+
+## 问题
+定时器发起的全局事务， 不经过TI。。。
