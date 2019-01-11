@@ -6,6 +6,7 @@
 **TM**：Transaction Manager, 事务管理器，作为一个独立的服务存在。
 
 **事务发起方**: 服务调用链或者说请求会话中第一个加入全局事务的接口方法，称为事务发起方。
+
 **事务参与方**: 服务调用链或者说请求会话中除事务发起方的其它加入了全局事务的接口方法，称为事务参与方。
 
 例如，对于服务a，b，c, d： 
@@ -24,13 +25,14 @@ client调用a.m1, a.m1调用b.m2以及c.m3, b.m2调用d.m4.
 ## 2、数据表结构
 **t_gtx**
 ```
-CREATE TABLE IF NOT EXISTS `gtx_db`.`t_gtx` (
+CREATE TABLE IF NOT EXISTS `mydb`.`t_gtx` (
   `id` INT(11) NOT NULL,
   `gtx_id` INT(11) NOT NULL COMMENT '全局事务id，一般使用服务的会话id(sesstionTid)',
   `status` SMALLINT(2) NOT NULL DEFAULT 1 COMMENT '全局事务状态, 1:新建(CREATED);2:成功(SUCCEED);3:失败(FAILED);4:完成(DONE)',
+  `expired_time` DATETIME(0) NOT NULL COMMENT '超时时间。事务管理器的定时任务会根据全局事务表的状态以及超时时间去过滤未完成且超时的事务。默认为事务创建时间后1分钟。',
   `created_time` DATETIME(0) NOT NULL COMMENT '创建时间',
   `updated_time` TIMESTAMP(0) NOT NULL DEFAULT DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP(0) COMMENT '更新时间',
-  `remark` VARCHAR(45) NULL COMMENT '备注, 每次状态变更都需要追加到remark字段。',
+  `remark` VARCHAR(255) NULL COMMENT '备注, 每次状态变更都需要追加到remark字段。',
   PRIMARY KEY (`id`),
   INDEX `index_gtx_id` (`gtx_id` ASC))
 ENGINE = InnoDB
@@ -65,12 +67,14 @@ COMMENT = '全局事务流程表'
 **t_gtx_journal**
 对于参与分布式事务的服务接口，需要在本地有个事务流水表(例如orderDb):
 ```
-CREATE TABLE IF NOT EXISTS `order_db`.`t_gtx_journal` (
+CREATE TABLE IF NOT EXISTS `mydb`.`t_gtx_journal` (
   `id` INT(11) NOT NULL,
   `gtx_id` INT(11) NOT NULL COMMENT '全局事务id',
   `step_id` INT(11) NOT NULL COMMENT '子事务id',
   `biz_tag` VARCHAR(45) NOT NULL COMMENT '本次全局事务操作的本地业务表名字',
   `biz_id` INT(11) NOT NULL COMMENT '本次全局事务操作的本地业务记录id',
+  `status` SMALLINT(2) NOT NULL DEFAULT 1 COMMENT '本地子事务状态, 可在confirm/cancel阶段用于判断try阶段是否成功 1:新建(CREATED);4:完成(DONE)',
+  `old_values` VARCHAR(255) NULL COMMENT '修改前的值。可选，用于在cancel阶段恢复原始值。例如修改字符串的操作。格式为:fieldName:fieldValue fieldName:fieldValue',
   `created_time` DATETIME(0) NOT NULL COMMENT '创建时间',
   `updated_time` TIMESTAMP(0) NOT NULL DEFAULT DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP(0) COMMENT '更新时间',
   `remark` VARCHAR(255) NOT NULL DEFAULT '' COMMENT '备注, 每次状态变更都需要追加到remark字段。',
@@ -80,9 +84,19 @@ DEFAULT CHARACTER SET = utf8mb4
 COMMENT = '子事务的本地流' /* comment truncated */ /*水表。 当本地事务成功时， 由本地业务*/
 ```
 
+本流水表可用于幂等(例如confirm或者cancel的重试，如果状态是完成，那么就不需要执行confirm/cancel逻辑， 或者可用于判断try阶段是否成功。
+
+>本地事务流水是否需要创建，需要创建多少，是否记录oldValues，根据业务性质去定。
+例如， 创建订单的时候，会创建一个主单若干个子单。
+这时候， 只需要插入一条本地事务流水(跟主单挂钩)即可。 
+因为在confirm或者cancel中， 根据主单id可以招到所有的子单id。
+
+
 ## 3、案例描述
 这里以订单创建为例。
+
 用户创建订单，同时扣除库存。
+
 其中订单、库存分别为两个不同的服务。同时， TM也是一个单独的服务。
 
 
@@ -90,9 +104,11 @@ COMMENT = '子事务的本地流' /* comment truncated */ /*水表。 当本地�
 本流程有2个业务服务参与，分别是订单服务的创建订单接口以及库存服务的库存扣减接口。
 
 业务主流程如下：
+```
 1、客户端调用orderService.createOrder, 发起订单创建流程
 2、orderService调用stockService.decreaseStock, 扣减库存
 3、orderService创建订单，并返回客户端。
+```
 
 对应的订单创建序列图如下:
 ![创建订单](http://upload-images.jianshu.io/upload_images/9449677-de9d48e28573378a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
@@ -144,6 +160,13 @@ TI向事务管理服务请求开启全局事务，对应时序图的No.2。
 TI开始全局事务成功后， 转发扣减库存请求给具体的业务方法。
 库存服务执行本地事务(库存余额扣减，冻结库存增加)后返回到TI
 
+同时，需要插入一条本地事务流水表到t_gtx_journal中，
+```
+INSERT INTO `t_gtx_journal` (`id`, `gtx_id`, `step_id`, `biz_tag`, `biz_id`, `status`, `old_values`) 
+                     VALUES (id, gtxId, stepId, 't_stock', stockId, 1, NULL);
+```
+> 本案例不需要记录oldValues， 因为根据接口的入参可以推算出oldValues
+
 #### 3.2.7、库存服务的TI更新全局事务
 对应时序图的No.14/15/16
 
@@ -174,6 +197,8 @@ TM根据`gtxId`判断该请求来自事务发起方，那么根据status把全�
 同时， 更新子事务状态为成功/失败
 
 > 全局事务的最终状态跟事务发起方对应的子事务的最终状态一致。
+
+**No.20中如果事务发起方更新全局事务状态失败， 那么应通过实时告警的方式提醒人工介入，同时放弃confirm或者cancel操作， 直接返回前端(根据 根据事务发起方的本地事务流水状态，更新全局事务状态为成功/失败(也需要更新事务发起方的子事务状态)。 后续，TM定时器会处理后续的confirm或者cancel操作。**
 
 至此，Trying阶段完成。
 
