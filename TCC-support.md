@@ -18,9 +18,9 @@ client调用a.m1, a.m1调用b.m2以及c.m3, b.m2调用d.m4.
 **事务管理器负责confirm或者cancel失败后的重试。**
 
 在定义接口的时候， 需要加上以下注解，以表明该接口需要加入全局事务。
-`@TCC(confirm="",cancel="")`
-该注解有2个可选参数， 其中， confirm代表该接口的confirm方法名字，cancel代表该接口的cancel方法名字。
->默认情况下，methodA的confirm方法名为methodA_confirm, cancel方法名为methodA_cancel
+`@TCC(confirm="",cancel="", asyncCC="true")`
+该注解有3个可选参数， 其中， confirm代表该接口的confirm方法名字，cancel代表该接口的cancel方法名字，asyncCC代表CC阶段是否采用异步方式。
+>默认情况下，methodA的confirm方法名为methodA_confirm, cancel方法名为methodA_cancel, asyncCC默认为true
 
 ## 2、数据表结构
 **t_gtx**
