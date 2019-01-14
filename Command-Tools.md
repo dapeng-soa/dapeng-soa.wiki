@@ -7,9 +7,12 @@
         > cd dist  
         > java -jar cli.jar service -list  
  
-###   2.2 指令集(指令用'=_='隔开)脚本调用:  
-        > cd dist  
-        > java -jar cli.jar service -list=_=set -zkhost 10.10.10.45:2181
+###   2.2 指令集(支持shell的标准用法,此方法在linux和mac上调用有效)调用: 
+        > cd dist
+        > java -jar cli.jar <<!
+        > service -list
+        > set -zkhost 10.10.10.45:2181
+        > !
         
 ###   2.3 文件指令集(文件中一条指令占一行，如文件 cmd_list.cmd)脚本调用:  
         > cd dist  
