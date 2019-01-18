@@ -112,7 +112,7 @@ COMMENT = '子事务的本地流' /* comment truncated */ /*水表。 当本地�
 ```
 
 对应的订单创建序列图如下:
-![创建订单](http://upload-images.jianshu.io/upload_images/9449677-de9d48e28573378a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![创建订单](https://raw.githubusercontent.com/dapeng-soa/documents/master/images/gtx/dapeng-gtx-v2.png)
 
 ### 3.1. 客户端发起订单创建的操作
 对应时序图的No.1调用
@@ -123,18 +123,19 @@ COMMENT = '子事务的本地流' /* comment truncated */ /*水表。 当本地�
 
 #### 3.2.1、订单服务开启全局事务
 TI向事务管理服务请求开启全局事务，对应时序图的No.2。
-`tm.beginGTX(gtxId, params)`
-> gtxId可用DapengUtil.genTid，但不能用当前服务会话的sessionTid，params可直接用bytes
+`tm.beginGTX(params)`
+全局事务开启失败的话， 返回Err-Gtx-001: Begin gtx err。
+> gtxId通过TransactionContext传过去(如果存在的话), params可直接用bytes
 
 #### 3.2.2、事务管理器处理订单服务请求
 对应时序图的No.3/4/5
 
-事务管理器根据gtxId去决定调用方是事务发起者还是事务参与者。
+事务管理器根据TransactionContext是否含有gtxId去决定调用方是事务发起者还是事务参与者。
 这里，orderService是事务发起方， 那么:
-1、TM首先通过createGTX(gtxId)方法创建一个全局事务(插入一条全局事务记录到t_gtx表中,状态为新建)
+1、TM首先生成全局唯一的gtxId，通过createGTX(gtxId)方法创建一个全局事务(插入一条全局事务记录到t_gtx表中,状态为新建)
 2、通过createStep(txId, params)方法创建一个子事务日志(插入一条子事务记录到t_gtx_step表中， 状态为新建)
 
-> 全局事务开启， 操作成功后返回stepId继续下一步，否则失败后直接返回调用方，由调用方决定是继续还是回滚(在这个案例中， 这里的调用方是client)。
+> 全局事务开启， 操作成功后返回(gtxId, stepId),继续下一步，否则失败后直接返回调用方，由调用方决定是继续还是回滚(在这个案例中， 这里的调用方是client)。
 
 #### 3.2.3、订单服务的TI转发请求到具体的业务服务方法
 对应时序图中的No.6/7
@@ -153,7 +154,7 @@ TI向事务管理服务请求开启全局事务，对应时序图的No.2。
 对应时序图的No.9/10
 
 事务管理器通过gtxId发现全局事务已经开启，那么该请求来自事务参与方而不是发起方。 
-这时候，直接通过`createStep`插入一条子事务日志到t_gtx_step表中即可，并返回stepId。
+这时候，直接通过`createStep`插入一条子事务日志到t_gtx_step表中即可，并返回(gtxId,stepId)。
 
 #### 3.2.6、库存服务本地逻辑处理
 对应时序图的No.11/12/13
