@@ -21,3 +21,13 @@ action   :   name
          |   name '(' arg (',' arg)* ')'
 
 ```
+
+Actions:
+- route( ip"1.2.3.4" | addr"1.2.3.4:80" )
+- cookie( "storeId", @storeId)
+- cookie( "_set", "set1")
+- return( err"100:request fobbidden" )
+- return( json"""{skuId: ${@skuId}}"""
+- limit( lmt"100/s", err"" )
+- dumpPacket
+- freqLimit( callerIp, "10,100,1000") 
