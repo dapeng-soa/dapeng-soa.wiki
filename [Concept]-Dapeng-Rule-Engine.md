@@ -2,7 +2,11 @@
 ```
 rule     : ('consumer' | 'provider') left '=>' right
 left     : matcher (';' matcher)*
-matcher  : id 'match' pattern (',' pattern)*
+matcher  : var 'match' pattern (',' pattern)*
+var      : id
+         | @id
+         | var '.' id
+         | var '.' '#'  -- size
 pattern  : '~' pattern
          | "string"   -- escape with \
          | 'multi-line-string no escape' -- no escape
