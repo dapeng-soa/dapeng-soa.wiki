@@ -4,21 +4,14 @@ rule     : left '=>' right
 left     : matcher (';' matcher)*
 matcher  : id 'match' pattern (',' pattern)*
 pattern  : '~' pattern
-         | "string"
-         | """multi-line-string no escape"""
-         | x"string"
-         | x"""string${id}string"""   -- string interpolation support
+         | "string"   -- escape with \
+         | 'multi-line-string no escape' -- no escape
+         | x"string"  -- string interpolation 
+         | x"string${id}string"   -- string interpolation support
          | number
          | number..number  -- range"number..number"
-         | r"string"  -- regex
-         | ip"1.2.3.4"
-         | ip"1.2.3/24"
-         | %"1024n+1"
-         | %"1024n+1..10"
-         | kv"key=value,key=value"
-         | json"{any json}"
-         | addr"1.2.3.4:80"
-         | addr"1.2.3/24:80"
+         | 'true'
+         | 'false'
 right.   :   action (',' action)*
 action   :   name
          |   name '(' arg (',' arg)* ')'
