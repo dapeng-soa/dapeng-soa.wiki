@@ -1,6 +1,6 @@
 
 ```
-rule     : left '=>' right
+rule     : ('consumer' | 'provider') left '=>' right
 left     : matcher (';' matcher)*
 matcher  : id 'match' pattern (',' pattern)*
 pattern  : '~' pattern
