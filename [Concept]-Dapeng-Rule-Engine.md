@@ -4,10 +4,13 @@ rule     : left '=>' right
 left     : matcher (';' matcher)*
 matcher  : id 'match' pattern (',' pattern)*
 pattern  : '~' pattern
-         | string
-         | r"string"  -- regex
+         | "string"
+         | """multi-line-string no escape"""
+         | x"string"
+         | x"""string${id}string"""   -- string interpolation support
          | number
-         | number..number
+         | number..number  -- range"number..number"
+         | r"string"  -- regex
          | ip"1.2.3.4"
          | ip"1.2.3/24"
          | %"1024n+1"
@@ -21,6 +24,16 @@ action   :   name
          |   name '(' arg (',' arg)* ')'
 
 ```
+
+supported patterns:
+- rexgexp  r"\\d+" or r'\d+'
+- range    range"1..10"
+- ip       ip"1.2.3.4", ip"1.2.3/24"
+- addr     addr"1.2.3.4:80" addr"1.2.3/24:80..90"
+- kv       kv"k1=v1,k2=v2"
+- mod      mod"1024n+1" mod"1024n+1..10"
+- json     json"{name:'wangzx', scores:[1,2,3]}" json"{name:${@name}, scores:[1,2,3] }"
+- error    error"100:message"
 
 Actions:
 - route( ip"1.2.3.4" | addr"1.2.3.4:80" )
