@@ -1,10 +1,11 @@
 
 ```
-rule     : ('consumer' | 'provider') left '=>' right
+rule     : ('cs' | 'cr' | ‘sr’ | ‘ss’) left '=>' right. —- client-send, client-recv, server-recv, server-send
 left     : matcher (';' matcher)*
 matcher  : var 'match' pattern (',' pattern)*
 var      : id
-         | @id
+         | @id —- match request field id
+         | #id —- match response field id
          | var '.' id   —- var is a struct
          | var ‘*.’ id  —- var is an list or map, exists var[?].id match some pattern 
          | var '.' '@length'  -- var is a list or map, eval as var.length()
