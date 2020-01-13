@@ -5,8 +5,9 @@ left     : matcher (';' matcher)*
 matcher  : var 'match' pattern (',' pattern)*
 var      : id
          | @id
-         | var '.' id
-         | var '.' '#'  -- size
+         | var '.' id   —- var is a struct
+         | var ‘*.’ id  —- var is an list or map, exists var[?].id match some pattern 
+         | var '.' '@length'  -- var is a list or map, eval as var.length()
 pattern  : '~' pattern
          | "string"   -- escape with \
          | 'multi-line-string no escape' -- no escape
