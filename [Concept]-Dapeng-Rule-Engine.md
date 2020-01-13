@@ -51,3 +51,8 @@ Actions:
 - limit( lmt"100/s", err"" )
 - dumpPacket
 - freqLimit( callerIp, "10,100,1000") 
+
+```
+cs method match r”get.*” => route( ip”1.2.3.4” );
+cs method match r”get.*”; @order.skus*.id match 100 => limit( rate”100/s” ); 
+```
