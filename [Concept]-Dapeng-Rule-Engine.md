@@ -27,6 +27,7 @@ support variables:
 - callerIp, callerMid, callerIp, calleeMid, header fields etc.
 - @field.fld1.fld2: thrift body fields
 - @field.fld1*.fld2 match pattern: any field.fld1[?].fld2
+- @field.fld1*.fld2*.fld3: match ant field.fld1[?].fld2[?].fld3
 - @field.fld1.@length : field.fld1.length()
 - env.HOST_IP: the HOST_IP enviroment or property  
 
