@@ -37,7 +37,7 @@ dapeng 通过http网关(也叫apiGateway，基于dapeng-mesh)对外暴露服务,
 ### apikey_info存储对应ip段信息(单个ip,多个ip,二进制掩码), ips默认为*
 
 id |	api_key	| password |	biz |	notes	| ips 
---- | --- | --- | --- |--- | --- |--|
+--- | --- | --- | --- |--- | --- 
 0	| php-biz |php|	PHP	| | 172.16.16.222
 1	| wms-biz	| wms | 供应链 | | 172.16.16.111,172.16.16.222
 2	| test1	 | test |	测试 | |	172.16.16.1/24
